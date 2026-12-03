@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Minhas duplas | TrucoHub</title>
+  <script type="module" src="js/utils/layout.js"></script>
+  <script type="module" src="js/duplas.js"></script>
+</head>
+<body data-pagina="duplas">
+  <!-- T08 – Minhas duplas (RF011). -->
+  <main class="principal">
+    <header class="cabecalho-pagina">
+      <div>
+        <h1>Minhas duplas</h1>
+        <p class="subtitulo">Acompanhe suas duplas ativas e convites pendentes.</p>
+      </div>
+      <div class="acoes-cabecalho">
+        <a class="botao" href="formar-dupla.html">+ Formar dupla</a>
+      </div>
+    </header>
+
+    <p id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></p>
+
+    <section id="secao-convites" class="secao" hidden aria-labelledby="titulo-convites">
+      <h2 id="titulo-convites" class="titulo-secao">Convites recebidos</h2>
+      <ul id="lista-convites" class="lista-cards"></ul>
+    </section>
+
+    <section class="secao" aria-labelledby="titulo-duplas">
+      <h2 id="titulo-duplas" class="titulo-secao">Duplas</h2>
+      <ul id="lista-duplas" class="lista-cards"></ul>
+      <div id="sem-duplas" class="painel pilha" hidden>
+        <p class="texto-suave">Você ainda não tem dupla.</p>
+        <div class="acoes">
+          <a class="botao" href="formar-dupla.html">Formar dupla</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

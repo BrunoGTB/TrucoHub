@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Detalhe da dupla | TrucoHub</title>
+  <script type="module" src="js/utils/layout.js"></script>
+  <script type="module" src="js/dupla-detalhe.js"></script>
+</head>
+<body data-pagina="duplas" data-subpagina>
+  <!-- T10 – Detalhe da dupla (RF011). -->
+  <main class="principal">
+    <header class="cabecalho-pagina com-voltar">
+      <a class="voltar" href="duplas.html">
+        <span class="icone icone-voltar" aria-hidden="true"></span><span>Minhas duplas</span>
+      </a>
+      <div>
+        <h1 id="dupla-nome">Dupla</h1>
+        <p id="dupla-jogadores" class="subtitulo"></p>
+      </div>
+    </header>
+
+    <p id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></p>
+
+    <div id="conteudo-dupla" class="pilha" hidden>
+      <div class="grade-estatisticas">
+        <div class="card-estatistica">
+          <span class="rotulo">Partidas</span><span id="stat-partidas" class="valor">0</span>
+        </div>
+        <div class="card-estatistica">
+          <span class="rotulo">Vitórias</span><span id="stat-vitorias" class="valor">0</span>
+        </div>
+        <div class="card-estatistica">
+          <span class="rotulo">Aproveitamento</span>
+          <span id="stat-aproveitamento" class="valor">0%</span>
+        </div>
+        <div class="card-estatistica">
+          <span class="rotulo">Posição no ranking</span>
+          <span id="stat-ranking" class="valor">—</span>
+        </div>
+      </div>
+
+      <section class="secao" aria-labelledby="titulo-historico">
+        <h2 id="titulo-historico" class="titulo-secao">Histórico de partidas</h2>
+        <ul id="lista-historico" class="lista-cards"></ul>
+        <p id="sem-historico" class="vazio">A dupla ainda não jogou.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
