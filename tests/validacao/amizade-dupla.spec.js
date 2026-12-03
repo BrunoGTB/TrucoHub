@@ -42,7 +42,10 @@ test.describe('Amizade e Dupla (RF006 a RF011)', () => {
 
     await pageA.goto('/jogadores.html');
     await pageA.fill('input[name="busca"]', 'Beto Parceiro');
-    await pageA.click('a:has-text("Ver perfil")');
+    await pageA
+      .locator('#lista-jogadores li', { hasText: 'Beto Parceiro' })
+      .locator('a:has-text("Ver perfil")')
+      .click();
     await pageA.click('#botao-amizade');
     await expect(pageA.locator('#botao-amizade')).toHaveText('Pedido enviado');
     await capturarTela(pageA, 'ct05-pedido-amizade.png');
