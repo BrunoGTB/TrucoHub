@@ -70,6 +70,16 @@ export class JogadorRepositoryMemoria {
   }
 
   /**
+   * Lista todas as contas não excluídas (ativas e banidas) para moderação.
+   * @returns {Promise<import('../models/jogador.js').Jogador[]>}
+   */
+  async listarNaoExcluidos() {
+    return [...this.#jogadores.values()]
+      .filter((jogador) => jogador.dataExclusao === null)
+      .map((jogador) => ({ ...jogador }));
+  }
+
+  /**
    * Atualiza apenas os campos informados.
    * @param {string} id
    * @param {Partial<import('../models/jogador.js').Jogador>} campos
