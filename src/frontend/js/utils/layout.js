@@ -25,8 +25,13 @@ const ITENS = [
   { chave: 'perfil', rotulo: 'Perfil', href: 'perfil.html', mobile: true }
 ];
 
-/** Item exclusivo de contas com perfil ADMIN (RF001 FA7). */
-const ITEM_ADMIN = { chave: 'admin', rotulo: 'Administração', mobile: false };
+/** Item exclusivo de contas com perfil ADMIN (RF001 FA7, RF024). */
+const ITEM_ADMIN = {
+  chave: 'admin',
+  rotulo: 'Administração',
+  href: 'admin-jogadores.html',
+  mobile: false
+};
 
 /**
  * Redireciona para a tela Entrar se não houver sessão local (RF001.1).
