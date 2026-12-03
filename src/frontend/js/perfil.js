@@ -2,12 +2,17 @@
  * Script da tela Perfil do jogador (perfil.html, tela T07 do protótipo, RF003).
  *
  * O perfil aberto é o do parâmetro ?id= (vindo da busca) ou, sem ele, o do
- * jogador em uso. No próprio perfil aparecem "Editar perfil" (T17) e "Sair";
+ * jogador autenticado. No próprio perfil aparecem "Editar perfil" (T17) e "Sair";
  * no perfil de outro jogador, "Adicionar amigo" (módulo ainda não existe).
  */
 import { chamarApi } from './utils/api.js';
 import { criarAvatar, exibirMensagem, formatarMesAno } from './utils/tela.js';
-import { ehJogadorAtual, lerJogadorAtual, salvarJogadorAtual } from './utils/jogador-atual.js';
+import {
+  ehJogadorAtual,
+  lerJogadorAtual,
+  lerTokenSessao,
+  salvarJogadorAtual
+} from './utils/jogador-atual.js';
 import { sair } from './utils/layout.js';
 
 const idPerfil = new URLSearchParams(window.location.search).get('id') ?? lerJogadorAtual()?.id;
@@ -40,7 +45,7 @@ async function carregarPerfil() {
     return;
   }
   try {
-    preencherPerfil(await chamarApi(`/${encodeURIComponent(idPerfil)}`));
+    preencherPerfil(await chamarApi(`/jogadores/${encodeURIComponent(idPerfil)}`));
     document.querySelector('#conteudo-perfil').hidden = false;
   } catch (erro) {
     exibirMensagem(erro.message, 'erro');
@@ -50,4 +55,6 @@ async function carregarPerfil() {
 
 document.querySelector('#botao-sair').addEventListener('click', sair);
 
-carregarPerfil();
+if (lerTokenSessao()) {
+  carregarPerfil();
+}

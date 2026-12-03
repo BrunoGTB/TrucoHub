@@ -13,7 +13,11 @@ const formCadastro = document.querySelector('#form-cadastro');
 formCadastro.addEventListener('submit', async (evento) => {
   evento.preventDefault();
   try {
-    const jogador = await chamarApi('', { metodo: 'POST', corpo: lerFormulario(formCadastro) });
+    const jogador = await chamarApi('/jogadores', {
+      metodo: 'POST',
+      corpo: lerFormulario(formCadastro),
+      redirecionarSemSessao: false
+    });
     formCadastro.reset();
     salvarJogadorAtual(jogador);
     exibirMensagem('Conta criada com sucesso! Abrindo a Home...', 'sucesso');

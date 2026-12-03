@@ -1,10 +1,15 @@
 /**
  * Script da tela Editar perfil (editar-perfil.html, tela T17 do protótipo).
- * Altera (RF004) e exclui (RF005) a conta do jogador em uso.
+ * Altera (RF004) e exclui (RF005) a conta do jogador autenticado.
  */
 import { chamarApi } from './utils/api.js';
 import { criarAvatar, exibirMensagem, lerFormulario } from './utils/tela.js';
-import { lerJogadorAtual, salvarJogadorAtual } from './utils/jogador-atual.js';
+import {
+  lerJogadorAtual,
+  lerTokenSessao,
+  limparSessao,
+  salvarJogadorAtual
+} from './utils/jogador-atual.js';
 import { atualizarUsuario } from './utils/layout.js';
 
 /** Tempo para o jogador ler a confirmação antes de mudar de tela. */
@@ -29,14 +34,14 @@ function preencherFormulario(jogador) {
   }
 }
 
-/** Carrega os dados do jogador em uso; sem jogador, mostra o aviso. */
+/** Carrega os dados do jogador autenticado; sem jogador, mostra o aviso. */
 async function carregarJogador() {
   if (!idJogador) {
     document.querySelector('#sem-jogador').hidden = false;
     return;
   }
   try {
-    preencherFormulario(await chamarApi(`/${encodeURIComponent(idJogador)}`));
+    preencherFormulario(await chamarApi(`/jogadores/${encodeURIComponent(idJogador)}`));
     document.querySelector('#conteudo-edicao').hidden = false;
   } catch (erro) {
     exibirMensagem(erro.message, 'erro');
@@ -58,7 +63,7 @@ function lerAlteracoes() {
 formEdicao.addEventListener('submit', async (evento) => {
   evento.preventDefault();
   try {
-    const jogador = await chamarApi(`/${encodeURIComponent(idJogador)}`, {
+    const jogador = await chamarApi(`/jogadores/${encodeURIComponent(idJogador)}`, {
       metodo: 'PATCH',
       corpo: lerAlteracoes()
     });
@@ -93,20 +98,20 @@ dialogoExclusao.addEventListener('close', () => {
 });
 
 /**
- * Exclui a conta do jogador em uso e volta para a Home.
+ * Exclui a conta do jogador autenticado e redireciona para a tela Entrar.
  * @see RF005
  */
 async function excluirConta() {
   try {
-    await chamarApi(`/${encodeURIComponent(idJogador)}`, {
+    await chamarApi(`/jogadores/${encodeURIComponent(idJogador)}`, {
       metodo: 'DELETE',
       corpo: lerFormulario(formExclusao)
     });
-    salvarJogadorAtual(null);
+    limparSessao();
     document.querySelector('#conteudo-edicao').hidden = true;
-    exibirMensagem('Conta excluída. Voltando para a Home...', 'sucesso');
+    exibirMensagem('Conta excluída. Voltando para Entrar...', 'sucesso');
     setTimeout(() => {
-      window.location.href = 'index.html';
+      window.location.href = 'login.html?motivo=excluida';
     }, ESPERA_REDIRECIONAR_MS);
   } catch (erro) {
     exibirMensagem(erro.message, 'erro');
@@ -119,4 +124,6 @@ document.querySelector('#botao-trocar-foto').addEventListener('click', () => {
   campoFoto.querySelector('input').focus();
 });
 
-carregarJogador();
+if (lerTokenSessao()) {
+  carregarJogador();
+}

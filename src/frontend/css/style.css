@@ -84,6 +84,7 @@ h3 {
 .icone-espera { --icone: url('/assets/icons/espera.svg'); }
 .icone-ranking { --icone: url('/assets/icons/ranking.svg'); }
 .icone-perfil { --icone: url('/assets/icons/perfil.svg'); }
+.icone-admin { --icone: url('/assets/icons/admin.svg'); }
 .icone-sino { --icone: url('/assets/icons/sino.svg'); }
 .icone-mais { --icone: url('/assets/icons/mais.svg'); }
 .icone-busca { --icone: url('/assets/icons/busca.svg'); }

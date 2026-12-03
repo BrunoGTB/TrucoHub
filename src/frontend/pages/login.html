@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Entrar | TrucoHub</title>
+  <script type="module" src="js/login.js"></script>
+</head>
+<body>
+  <!-- T01 – Entrar (RF001). Tela de antes do login: sem a navegação principal. -->
+  <div class="autenticacao">
+    <aside class="painel-marca">
+      <a class="logo grande" href="login.html">
+        <img src="assets/images/logo-simbolo.svg" alt="" width="34" height="30">
+        <span>TRUCOHUB</span>
+      </a>
+      <div>
+        <p class="chamada">A mesa já está pronta. Só falta o seu <em>truco</em>.</p>
+        <p class="apoio">
+          Organize partidas, acompanhe suas duplas e suba no ranking com a turma.
+        </p>
+      </div>
+      <p class="texto-suave">Sua sessão expira após 30 minutos sem interação.</p>
+    </aside>
+
+    <main class="area-formulario">
+      <div class="formulario-autenticacao">
+        <header class="cabecalho-pagina">
+          <div class="logo so-mobile">
+            <img src="assets/images/logo-simbolo.svg" alt="" width="34" height="30">
+            <span>TRUCOHUB</span>
+          </div>
+          <h1>Entrar</h1>
+          <p class="subtitulo">Informe seu e-mail e senha para continuar.</p>
+        </header>
+
+        <p id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></p>
+
+        <form id="form-login" novalidate>
+          <label class="campo">E-mail
+            <input name="email" type="email" maxlength="120" autocomplete="email"
+                   placeholder="voce@email.com" required>
+          </label>
+          <label class="campo">Senha
+            <input name="senha" type="password" autocomplete="current-password"
+                   placeholder="Sua senha" required>
+          </label>
+          <button type="submit" class="botao largo">Entrar</button>
+        </form>
+
+        <p class="link-texto">Ainda não tem conta? <a href="cadastro.html">Criar conta</a></p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
