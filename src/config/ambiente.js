@@ -19,10 +19,18 @@ export const TIPO_BANCO = Object.freeze({
 
 /**
  * Configuração do ambiente, já validada.
- * @type {{ porta: number, bancoDados: string, sessaoSegredo: string }}
+ * @type {{
+ *   porta: number,
+ *   bancoDados: string,
+ *   sessaoSegredo: string,
+ *   adminEmail: string,
+ *   adminSenha: string
+ * }}
  */
 export const ambiente = Object.freeze({
   porta: Number(process.env.PORT) || PORTA_PADRAO,
   bancoDados: process.env.BANCO_DADOS || TIPO_BANCO.MEMORIA,
-  sessaoSegredo: process.env.SESSAO_SEGREDO || SEGREDO_SESSAO_PADRAO
+  sessaoSegredo: process.env.SESSAO_SEGREDO || SEGREDO_SESSAO_PADRAO,
+  adminEmail: (process.env.ADMIN_EMAIL || '').trim().toLowerCase(),
+  adminSenha: process.env.ADMIN_SENHA || ''
 });
