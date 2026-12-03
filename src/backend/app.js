@@ -23,12 +23,14 @@ import { DuplaService } from './services/dupla-service.js';
 import { PartidaService } from './services/partida-service.js';
 import { JogoService } from './services/jogo-service.js';
 import { CompetitivoService } from './services/competitivo-service.js';
+import { AdminService } from './services/admin-service.js';
 import { AutenticacaoController } from './controllers/autenticacao-controller.js';
 import { JogadorController } from './controllers/jogador-controller.js';
 import { AmizadeController } from './controllers/amizade-controller.js';
 import { DuplaController } from './controllers/dupla-controller.js';
 import { PartidaController } from './controllers/partida-controller.js';
 import { CompetitivoController } from './controllers/competitivo-controller.js';
+import { AdminController } from './controllers/admin-controller.js';
 import { NotificacaoController } from './controllers/notificacao-controller.js';
 import { criarAutenticacaoRoutes } from './routes/autenticacao-routes.js';
 import { criarJogadorRoutes } from './routes/jogador-routes.js';
@@ -36,6 +38,7 @@ import { criarAmizadeRoutes } from './routes/amizade-routes.js';
 import { criarDuplaRoutes } from './routes/dupla-routes.js';
 import { criarPartidaRoutes } from './routes/partida-routes.js';
 import { criarCompetitivoRoutes } from './routes/competitivo-routes.js';
+import { criarAdminRoutes } from './routes/admin-routes.js';
 import { criarNotificacaoRoutes } from './routes/notificacao-routes.js';
 import { criarMiddlewareAutenticacao } from './middlewares/autenticar.js';
 import { rotaNaoEncontrada, tratarErros } from './middlewares/tratar-erros.js';
@@ -106,6 +109,16 @@ function criarServicos(dependencias) {
     jogadorRepository,
     agora: relogio
   });
+  const adminService = new AdminService({
+    jogadorRepository,
+    amizadeRepository,
+    duplaRepository,
+    partidaRepository,
+    conviteRepository: convitePartidaRepository,
+    lancamentoRepository,
+    notificacaoRepository,
+    agora: relogio
+  });
   return {
     servicoAutenticacao,
     jogadorService,
@@ -114,6 +127,7 @@ function criarServicos(dependencias) {
     partidaService,
     jogoService,
     competitivoService,
+    adminService,
     notificacaoRepository
   };
 }
@@ -165,6 +179,10 @@ export function criarApp(dependencias) {
       new CompetitivoController(servicos.competitivoService),
       exigirAutenticacao
     )
+  );
+  app.use(
+    '/api/admin',
+    criarAdminRoutes(new AdminController(servicos.adminService), exigirAutenticacao)
   );
   app.use(
     '/api/notificacoes',
