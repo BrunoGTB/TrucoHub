@@ -118,7 +118,9 @@ export class DuplaService {
   /**
    * Lista duplas ativas, pendentes enviadas e convites recebidos do jogador (RF011).
    * @param {string} idJogador
-   * @returns {Promise<{ ativas: object[], pendentesEnviadas: object[], convitesRecebidos: object[] }>}
+   * @returns {Promise<{
+   *   ativas: object[], pendentesEnviadas: object[], convitesRecebidos: object[]
+   * }>}
    * @see RF011
    */
   async listarDuplasDoJogador(idJogador) {

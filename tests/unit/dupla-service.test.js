@@ -109,7 +109,9 @@ describe('DuplaService (RF009 a RF011)', () => {
     assert.equal(avisos.length, 1);
   });
 
-  it('descarta a dupla na recusa e após expiração de 3 minutos (RF010.2, RF010.3, NF007)', async () => {
+  it(
+    'descarta a dupla na recusa e após expiração de 3 min (RF010.2, RF010.3, NF007)',
+    async () => {
     const pendente = await duplaService.formarDupla(joao.id, {
       idParceiro: maria.id,
       nome: 'Reis do Zap'
