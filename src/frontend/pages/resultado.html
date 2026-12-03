@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Resultado | TrucoHub</title>
+  <script type="module" src="js/utils/layout.js"></script>
+  <script type="module" src="js/resultado.js"></script>
+</head>
+<body data-pagina="partidas" data-subpagina>
+  <!-- T14 – Resultado da partida (RF013, RF019). -->
+  <main class="principal">
+    <header class="cabecalho-pagina com-voltar">
+      <a class="voltar" href="partidas.html">
+        <span class="icone icone-voltar" aria-hidden="true"></span><span>Partidas</span>
+      </a>
+      <div>
+        <h1 id="titulo-resultado">Resultado</h1>
+        <p id="subtitulo-resultado" class="subtitulo"></p>
+      </div>
+    </header>
+
+    <p id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></p>
+
+    <section id="conteudo-resultado" class="pilha" hidden>
+      <div class="placar-grade">
+        <div id="card-lado-a" class="placar-lado">
+          <h2 id="res-nome-a">Lado A</h2>
+          <p id="res-pontos-a" class="placar-numero">0</p>
+        </div>
+        <div id="card-lado-b" class="placar-lado">
+          <h2 id="res-nome-b">Lado B</h2>
+          <p id="res-pontos-b" class="placar-numero">0</p>
+        </div>
+      </div>
+
+      <div class="painel pilha">
+        <p id="texto-vencedor" class="titulo"></p>
+        <p id="texto-duracao" class="texto-suave"></p>
+        <div class="acoes">
+          <a class="botao" href="nova-partida.html">Jogar de novo</a>
+          <a class="botao fantasma" href="partidas.html">Ver partidas</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

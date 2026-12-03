@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Partida em andamento | TrucoHub</title>
+  <script type="module" src="js/utils/layout.js"></script>
+  <script type="module" src="js/partida-andamento.js"></script>
+</head>
+<body data-pagina="partidas" data-subpagina>
+  <!-- T13 – Partida em andamento (RF017, RF018, RF019). -->
+  <main class="principal">
+    <header class="cabecalho-pagina com-voltar">
+      <a class="voltar" href="partidas.html">
+        <span class="icone icone-voltar" aria-hidden="true"></span><span>Partidas</span>
+      </a>
+      <div>
+        <h1 id="titulo-confronto">Partida em andamento</h1>
+        <p id="aviso-papel" class="subtitulo"></p>
+      </div>
+    </header>
+
+    <p id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></p>
+
+    <div id="conteudo-placar" class="pilha" hidden>
+      <div class="placar-grade">
+        <section class="placar-lado" aria-labelledby="nome-lado-a">
+          <h2 id="nome-lado-a">Lado A</h2>
+          <p id="pontos-a" class="placar-numero">0</p>
+          <div id="botoes-a" class="botoes-pontos" data-lado="A" hidden></div>
+        </section>
+
+        <section class="placar-lado" aria-labelledby="nome-lado-b">
+          <h2 id="nome-lado-b">Lado B</h2>
+          <p id="pontos-b" class="placar-numero">0</p>
+          <div id="botoes-b" class="botoes-pontos" data-lado="B" hidden></div>
+        </section>
+      </div>
+
+      <div id="acoes-criador" class="acoes" hidden>
+        <button id="botao-desfazer" type="button" class="botao fantasma">Desfazer</button>
+        <button id="botao-finalizar" type="button" class="botao" hidden>Encerrar partida</button>
+        <button id="botao-cancelar-partida" type="button" class="botao perigo">
+          Cancelar partida
+        </button>
+      </div>
+    </div>
+
+    <dialog id="dialogo-finalizar" class="dialogo" aria-labelledby="titulo-finalizar">
+      <form method="dialog" class="pilha">
+        <h2 id="titulo-finalizar">Um lado atingiu 12 pontos!</h2>
+        <p id="texto-finalizar" class="texto-suave"></p>
+        <div class="acoes">
+          <button value="desfazer" class="botao fantasma">Desfazer último lançamento</button>
+          <button value="encerrar" class="botao" autofocus>Encerrar partida</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

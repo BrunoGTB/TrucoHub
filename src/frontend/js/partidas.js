@@ -1,5 +1,5 @@
 /**
- * Script da tela Partidas (partidas.html, tela T11, RF013 a RF015).
+ * Script da tela Partidas (partidas.html, tela T11, RF013 a RF015, RF017).
  */
 import { chamarApi } from './utils/api.js';
 import { exibirMensagem } from './utils/tela.js';
@@ -52,6 +52,14 @@ function criarAcoesPartida(partida) {
 
   const criador = lerJogadorAtual()?.id === partida.idCriador;
   const agendadaOuEspera = ['AGENDADA', 'EM_ESPERA'].includes(partida.status);
+  if (criador && partida.status === 'AGENDADA') {
+    const iniciar = document.createElement('button');
+    iniciar.type = 'button';
+    iniciar.className = 'botao';
+    iniciar.textContent = 'Iniciar';
+    iniciar.addEventListener('click', () => iniciarPartida(partida.id));
+    acoes.append(iniciar);
+  }
   if (criador && agendadaOuEspera) {
     const editar = document.createElement('a');
     editar.className = 'botao fantasma';
@@ -65,7 +73,31 @@ function criarAcoesPartida(partida) {
     excluir.addEventListener('click', () => abrirConfirmacaoExclusao(partida));
     acoes.append(editar, excluir);
   }
+  if (partida.status === 'EM_ANDAMENTO') {
+    const continuar = document.createElement('a');
+    continuar.className = 'botao';
+    continuar.href = `partida-andamento.html?id=${encodeURIComponent(partida.id)}`;
+    continuar.textContent = 'Continuar';
+    acoes.append(continuar);
+  }
+  if (partida.status === 'FINALIZADA') {
+    const resultado = document.createElement('a');
+    resultado.className = 'botao fantasma';
+    resultado.href = `resultado.html?id=${encodeURIComponent(partida.id)}`;
+    resultado.textContent = 'Ver resultado';
+    acoes.append(resultado);
+  }
   return acoes;
+}
+
+/** Inicia uma partida agendada (RF017). */
+async function iniciarPartida(idPartida) {
+  try {
+    await chamarApi(`/partidas/${encodeURIComponent(idPartida)}/iniciar`, { metodo: 'POST' });
+    window.location.href = `partida-andamento.html?id=${encodeURIComponent(idPartida)}`;
+  } catch (erro) {
+    exibirMensagem(erro.message, 'erro');
+  }
 }
 
 /** Monta um cartão da lista de partidas (RF013.2). */
