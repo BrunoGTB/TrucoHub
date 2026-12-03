@@ -1,10 +1,12 @@
 /**
- * Script da tela Convites e notificações (convites.html, tela T06, RF007 e RF010).
+ * Script da tela Convites e notificações (convites.html, tela T06, RF007, RF010, RF016).
  */
 import { chamarApi } from './utils/api.js';
 import { criarAvatar, exibirMensagem } from './utils/tela.js';
 import { lerTokenSessao } from './utils/jogador-atual.js';
 
+const listaConvitesPartida = document.querySelector('#lista-convites-partida');
+const semConvitesPartida = document.querySelector('#sem-convites-partida');
 const listaConvitesDupla = document.querySelector('#lista-convites-dupla');
 const semConvitesDupla = document.querySelector('#sem-convites-dupla');
 const listaPedidosAmizade = document.querySelector('#lista-pedidos-amizade');
@@ -38,33 +40,51 @@ function criarBotao(rotulo, classe, aoClicar) {
   return botao;
 }
 
-/** @param {string} idAmizade @param {boolean} aceitar */
-async function responderAmizade(idAmizade, aceitar) {
+/** @param {string} caminho @param {boolean} aceitar */
+async function responderConviteApi(caminho, aceitar) {
   try {
-    const resposta = await chamarApi(`/amizades/${encodeURIComponent(idAmizade)}/responder`, {
-      metodo: 'POST',
-      corpo: { aceitar }
-    });
+    const resposta = await chamarApi(caminho, { metodo: 'POST', corpo: { aceitar } });
     exibirMensagem(resposta.mensagem, 'sucesso');
     await carregarTudo();
   } catch (erro) {
     exibirMensagem(erro.message, 'erro');
+    await carregarTudo();
   }
 }
 
-/** @param {string} idDupla @param {boolean} aceitar */
-async function responderDupla(idDupla, aceitar) {
-  try {
-    const resposta = await chamarApi(`/duplas/${encodeURIComponent(idDupla)}/responder`, {
-      metodo: 'POST',
-      corpo: { aceitar }
-    });
-    exibirMensagem(resposta.mensagem, 'sucesso');
-    await carregarTudo();
-  } catch (erro) {
-    exibirMensagem(erro.message, 'erro');
-    await carregarTudo();
-  }
+/** Renderiza os convites de partida pendentes (RF016). */
+function renderizarConvitesPartida(convites) {
+  const itens = convites.map((convite) => {
+    const titulo = document.createElement('span');
+    titulo.className = 'titulo';
+    titulo.textContent = convite.partida.confronto;
+    const detalhe = document.createElement('span');
+    detalhe.className = 'detalhe';
+    detalhe.textContent =
+      `${convite.partida.tipo} · ${formatarExpiracao(convite.dataExpiracao)}`;
+    const info = document.createElement('div');
+    info.className = 'info';
+    info.append(titulo, detalhe);
+    const acoes = document.createElement('div');
+    acoes.className = 'acoes';
+    acoes.append(
+      criarBotao('Aceitar', 'botao', () =>
+        responderConviteApi(`/partidas/convites/${encodeURIComponent(convite.id)}/responder`, true)
+      ),
+      criarBotao('Recusar', 'botao fantasma', () =>
+        responderConviteApi(
+          `/partidas/convites/${encodeURIComponent(convite.id)}/responder`,
+          false
+        )
+      )
+    );
+    const item = document.createElement('li');
+    item.className = 'card-item';
+    item.append(info, acoes);
+    return item;
+  });
+  listaConvitesPartida.replaceChildren(...itens);
+  semConvitesPartida.hidden = itens.length > 0;
 }
 
 /** Renderiza os convites de dupla pendentes. */
@@ -84,8 +104,12 @@ function renderizarConvitesDupla(convites) {
     const acoes = document.createElement('div');
     acoes.className = 'acoes';
     acoes.append(
-      criarBotao('Aceitar', 'botao', () => responderDupla(dupla.id, true)),
-      criarBotao('Recusar', 'botao fantasma', () => responderDupla(dupla.id, false))
+      criarBotao('Aceitar', 'botao', () =>
+        responderConviteApi(`/duplas/${encodeURIComponent(dupla.id)}/responder`, true)
+      ),
+      criarBotao('Recusar', 'botao fantasma', () =>
+        responderConviteApi(`/duplas/${encodeURIComponent(dupla.id)}/responder`, false)
+      )
     );
     const item = document.createElement('li');
     item.className = 'card-item';
@@ -112,8 +136,12 @@ function renderizarPedidosAmizade(pedidos) {
     const acoes = document.createElement('div');
     acoes.className = 'acoes';
     acoes.append(
-      criarBotao('Aceitar', 'botao', () => responderAmizade(pedido.id, true)),
-      criarBotao('Recusar', 'botao fantasma', () => responderAmizade(pedido.id, false))
+      criarBotao('Aceitar', 'botao', () =>
+        responderConviteApi(`/amizades/${encodeURIComponent(pedido.id)}/responder`, true)
+      ),
+      criarBotao('Recusar', 'botao fantasma', () =>
+        responderConviteApi(`/amizades/${encodeURIComponent(pedido.id)}/responder`, false)
+      )
     );
     const item = document.createElement('li');
     item.className = 'linha-pessoa';
@@ -142,14 +170,16 @@ function renderizarNotificacoes(notificacoes) {
   semNotificacoes.hidden = itens.length > 0;
 }
 
-/** Carrega convites de dupla, pedidos de amizade e notificações. */
+/** Carrega convites de partida, de dupla, pedidos de amizade e notificações. */
 async function carregarTudo() {
   try {
-    const [amizades, duplas, notificacoes] = await Promise.all([
+    const [amizades, duplas, convitesPartida, notificacoes] = await Promise.all([
       chamarApi('/amizades'),
       chamarApi('/duplas'),
+      chamarApi('/partidas/convites'),
       chamarApi('/notificacoes')
     ]);
+    renderizarConvitesPartida(convitesPartida);
     renderizarConvitesDupla(duplas.convitesRecebidos);
     renderizarPedidosAmizade(amizades.pedidosRecebidos);
     renderizarNotificacoes(notificacoes);

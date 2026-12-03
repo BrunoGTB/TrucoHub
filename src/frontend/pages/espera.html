@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Partidas em espera | TrucoHub</title>
+  <script type="module" src="js/utils/layout.js"></script>
+  <script type="module" src="js/espera.js"></script>
+</head>
+<body data-pagina="espera">
+  <!-- T18 – Partidas em espera (RF023). -->
+  <main class="principal">
+    <header class="cabecalho-pagina">
+      <div>
+        <h1>Partidas em espera</h1>
+        <p class="subtitulo">Entre como adversário sem precisar de amizade com o criador.</p>
+      </div>
+      <div class="acoes-cabecalho">
+        <a class="botao" href="nova-partida.html">+ Nova partida</a>
+      </div>
+    </header>
+
+    <p id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></p>
+
+    <div class="colunas">
+      <div class="abas" role="tablist" aria-label="Filtro por tipo">
+        <button type="button" class="aba-filtro ativa" data-tipo="">Todas</button>
+        <button type="button" class="aba-filtro" data-tipo="2x2">2×2</button>
+        <button type="button" class="aba-filtro" data-tipo="1x1">1×1</button>
+      </div>
+
+      <label class="campo">Sua dupla (para partidas 2×2)
+        <select id="seletor-dupla" name="idDupla">
+          <option value="">Selecione sua dupla</option>
+        </select>
+      </label>
+    </div>
+
+    <p id="aviso-sem-dupla" class="texto-suave" hidden>
+      Forme uma dupla para entrar em partidas 2×2.
+    </p>
+
+    <ul id="lista-espera" class="lista-cards"></ul>
+    <div id="sem-espera" class="painel pilha" hidden>
+      <p class="texto-suave">Nenhuma partida em espera agora.</p>
+      <div class="acoes">
+        <a class="botao" href="nova-partida.html">Nova partida</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
