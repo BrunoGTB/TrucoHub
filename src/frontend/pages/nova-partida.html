@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Nova partida | TrucoHub</title>
+  <script type="module" src="js/utils/layout.js"></script>
+  <script type="module" src="js/nova-partida.js"></script>
+</head>
+<body data-pagina="partidas" data-subpagina>
+  <!-- T12 – Nova partida e edição (RF012, RF014). -->
+  <main class="principal">
+    <header class="cabecalho-pagina com-voltar">
+      <a class="voltar" href="partidas.html">
+        <span class="icone icone-voltar" aria-hidden="true"></span><span>Partidas</span>
+      </a>
+      <div>
+        <h1 id="titulo-pagina">Nova partida</h1>
+        <p class="subtitulo so-desktop">Configure o tipo, o adversário e o horário.</p>
+      </div>
+    </header>
+
+    <p id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></p>
+
+    <section class="painel largura-busca" aria-label="Dados da partida">
+      <form id="form-partida" novalidate>
+        <div class="linha-campos">
+          <label class="campo">Tipo da partida
+            <select name="tipo">
+              <option value="2x2">2×2 (Duplas)</option>
+              <option value="1x1">1×1 (Individual)</option>
+            </select>
+          </label>
+          <label class="campo">Data e horário
+            <input name="dataHoraAgendada" type="datetime-local" required>
+          </label>
+        </div>
+
+        <label id="campo-dupla-a" class="campo">Sua dupla
+          <select name="idDuplaA">
+            <option value="">Selecione sua dupla</option>
+          </select>
+        </label>
+
+        <label id="campo-modo" class="campo">Como encontrar o adversário
+          <select name="modoAdversario">
+            <option value="convidar">Convidar amigos</option>
+            <option value="espera">Deixar na lista de espera</option>
+          </select>
+        </label>
+
+        <label id="campo-dupla-b" class="campo">Dupla adversária
+          <select name="idDuplaB">
+            <option value="">Selecione a dupla adversária</option>
+          </select>
+        </label>
+
+        <label id="campo-jogador-b" class="campo" hidden>Adversário (amigo)
+          <select name="idJogadorB">
+            <option value="">Selecione um amigo</option>
+          </select>
+        </label>
+
+        <div class="acoes">
+          <button id="botao-enviar" type="submit" class="botao">Criar e enviar convites</button>
+          <a class="botao fantasma" href="partidas.html">Cancelar</a>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
