@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Meu desempenho | TrucoHub</title>
+  <script type="module" src="js/utils/layout.js"></script>
+  <script type="module" src="js/desempenho.js"></script>
+</head>
+<body data-pagina="home" data-subpagina>
+  <!-- T16 – Desempenho (RF020). -->
+  <main class="principal">
+    <header class="cabecalho-pagina com-voltar">
+      <a class="voltar" href="index.html">
+        <span class="icone icone-voltar" aria-hidden="true"></span><span>Home</span>
+      </a>
+      <div>
+        <h1>Meu desempenho</h1>
+        <p class="subtitulo so-desktop">Números gerais, por dupla e no modo individual 1×1.</p>
+      </div>
+    </header>
+
+    <p id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></p>
+
+    <div class="grade-estatisticas">
+      <div class="card-estatistica">
+        <span class="rotulo">Partidas</span><span id="des-partidas" class="valor">0</span>
+      </div>
+      <div class="card-estatistica">
+        <span class="rotulo">Vitórias</span><span id="des-vitorias" class="valor">0</span>
+      </div>
+      <div class="card-estatistica">
+        <span class="rotulo">Derrotas</span><span id="des-derrotas" class="valor">0</span>
+      </div>
+      <div class="card-estatistica">
+        <span class="rotulo">Aproveitamento</span>
+        <span id="des-aproveitamento" class="valor">0%</span>
+      </div>
+    </div>
+
+    <p id="sem-desempenho" class="vazio" hidden>
+      Jogue sua primeira partida para ver seu desempenho.
+    </p>
+
+    <div class="colunas">
+      <section class="secao" aria-labelledby="titulo-por-dupla">
+        <h2 id="titulo-por-dupla" class="titulo-secao">Por dupla</h2>
+        <ul id="lista-por-dupla" class="lista-cards"></ul>
+        <p id="sem-por-dupla" class="vazio" hidden>Nenhuma partida em dupla finalizada.</p>
+      </section>
+
+      <section class="secao" aria-labelledby="titulo-1x1">
+        <h2 id="titulo-1x1" class="titulo-secao">Modo individual (1×1)</h2>
+        <div class="painel pilha">
+          <p id="resumo-1x1" class="texto-suave">0 partidas · 0 vitórias · 0% de aproveitamento</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

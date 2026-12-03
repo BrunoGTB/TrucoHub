@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Ranking | TrucoHub</title>
+  <script type="module" src="js/utils/layout.js"></script>
+  <script type="module" src="js/ranking.js"></script>
+</head>
+<body data-pagina="ranking">
+  <!-- T15 – Ranking (RF022). -->
+  <main class="principal">
+    <header class="cabecalho-pagina">
+      <div>
+        <h1>Ranking</h1>
+        <p class="subtitulo">Classificação por vitórias, aproveitamento e saldo de pontos.</p>
+      </div>
+    </header>
+
+    <p id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></p>
+
+    <div class="colunas">
+      <div class="abas" role="tablist" aria-label="Tipo de ranking">
+        <button type="button" class="aba-filtro ativa" data-tipo="geral">Jogadores</button>
+        <button type="button" class="aba-filtro" data-tipo="duplas">Duplas</button>
+        <button type="button" class="aba-filtro" data-tipo="1x1">Individual (1×1)</button>
+      </div>
+
+      <label class="campo">Período
+        <select id="filtro-periodo" name="periodo">
+          <option value="sempre">Sempre</option>
+          <option value="mes">Mês</option>
+          <option value="semana">Semana</option>
+        </select>
+      </label>
+    </div>
+
+    <section id="secao-podio" class="podio" hidden aria-label="Pódio"></section>
+    <ul id="lista-ranking" class="lista-cards"></ul>
+    <p id="sem-ranking" class="vazio" hidden>
+      Ainda não há partidas finalizadas para montar o ranking.
+    </p>
+  </main>
+</body>
+</html>

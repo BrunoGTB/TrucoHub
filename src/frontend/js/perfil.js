@@ -68,8 +68,15 @@ async function carregarPerfil() {
     return;
   }
   try {
-    const jogador = await chamarApi(`/jogadores/${encodeURIComponent(idPerfil)}`);
+    const [jogador, desempenho] = await Promise.all([
+      chamarApi(`/jogadores/${encodeURIComponent(idPerfil)}`),
+      chamarApi(`/competitivo/desempenho/jogador/${encodeURIComponent(idPerfil)}`)
+    ]);
     preencherPerfil(jogador);
+    document.querySelector('#perf-partidas').textContent = String(desempenho.partidas);
+    document.querySelector('#perf-vitorias').textContent = String(desempenho.vitorias);
+    document.querySelector('#perf-derrotas').textContent = String(desempenho.derrotas);
+    document.querySelector('#perf-aproveitamento').textContent = `${desempenho.aproveitamento}%`;
     if (!ehJogadorAtual(jogador.id)) {
       await atualizarEstadoAmizade(jogador.id);
     }
