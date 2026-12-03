@@ -11,10 +11,16 @@ const STATUS_SUCESSO = Object.freeze({
 export class PartidaController {
   /** @type {import('../services/partida-service.js').PartidaService} */
   #service;
+  /** @type {import('../services/jogo-service.js').JogoService|null} */
+  #jogoService;
 
-  /** @param {import('../services/partida-service.js').PartidaService} service */
-  constructor(service) {
+  /**
+   * @param {import('../services/partida-service.js').PartidaService} service
+   * @param {import('../services/jogo-service.js').JogoService|null} [jogoService]
+   */
+  constructor(service, jogoService = null) {
     this.#service = service;
+    this.#jogoService = jogoService;
   }
 
   /**
@@ -114,6 +120,64 @@ export class PartidaController {
       req.jogadorAutenticado.id,
       req.params.id,
       Boolean(req.body?.aceitar)
+    );
+    res.status(STATUS_SUCESSO.OK).json(resultado);
+  };
+
+  /**
+   * POST /api/partidas/:id/iniciar
+   * @see RF017
+   */
+  iniciar = async (req, res) => {
+    const placar = await this.#jogoService.iniciarPartida(
+      req.jogadorAutenticado.id,
+      req.params.id
+    );
+    res.status(STATUS_SUCESSO.OK).json(placar);
+  };
+
+  /**
+   * GET /api/partidas/:id/placar
+   * @see RF018
+   */
+  consultarPlacar = async (req, res) => {
+    const placar = await this.#jogoService.consultarPlacar(req.params.id);
+    res.status(STATUS_SUCESSO.OK).json(placar);
+  };
+
+  /**
+   * POST /api/partidas/:id/pontos
+   * @see RF018
+   */
+  registrarPontos = async (req, res) => {
+    const placar = await this.#jogoService.registrarPontos(
+      req.jogadorAutenticado.id,
+      req.params.id,
+      req.body
+    );
+    res.status(STATUS_SUCESSO.OK).json(placar);
+  };
+
+  /**
+   * DELETE /api/partidas/:id/pontos/ultimo
+   * @see RF018
+   */
+  desfazerPonto = async (req, res) => {
+    const placar = await this.#jogoService.desfazerUltimoLancamento(
+      req.jogadorAutenticado.id,
+      req.params.id
+    );
+    res.status(STATUS_SUCESSO.OK).json(placar);
+  };
+
+  /**
+   * POST /api/partidas/:id/finalizar
+   * @see RF019
+   */
+  finalizar = async (req, res) => {
+    const resultado = await this.#jogoService.finalizarPartida(
+      req.jogadorAutenticado.id,
+      req.params.id
     );
     res.status(STATUS_SUCESSO.OK).json(resultado);
   };

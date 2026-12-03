@@ -1,9 +1,5 @@
 /**
  * Monta a aplicação Express: middlewares, rotas da API e arquivos do frontend.
- *
- * As dependências são criadas de fora para dentro
- * (repository -> service -> controller -> routes), o que permite trocar o
- * repository nos testes sem alterar as outras camadas.
  */
 import express from 'express';
 import path from 'node:path';
@@ -15,6 +11,9 @@ import {
   ConvitePartidaRepositoryMemoria
 } from './repositories/convite-partida-repository-memoria.js';
 import {
+  LancamentoRepositoryMemoria
+} from './repositories/lancamento-repository-memoria.js';
+import {
   NotificacaoRepositoryMemoria
 } from './repositories/notificacao-repository-memoria.js';
 import { AutenticacaoService } from './services/autenticacao-service.js';
@@ -22,17 +21,21 @@ import { JogadorService } from './services/jogador-service.js';
 import { AmizadeService } from './services/amizade-service.js';
 import { DuplaService } from './services/dupla-service.js';
 import { PartidaService } from './services/partida-service.js';
+import { JogoService } from './services/jogo-service.js';
+import { CompetitivoService } from './services/competitivo-service.js';
 import { AutenticacaoController } from './controllers/autenticacao-controller.js';
 import { JogadorController } from './controllers/jogador-controller.js';
 import { AmizadeController } from './controllers/amizade-controller.js';
 import { DuplaController } from './controllers/dupla-controller.js';
 import { PartidaController } from './controllers/partida-controller.js';
+import { CompetitivoController } from './controllers/competitivo-controller.js';
 import { NotificacaoController } from './controllers/notificacao-controller.js';
 import { criarAutenticacaoRoutes } from './routes/autenticacao-routes.js';
 import { criarJogadorRoutes } from './routes/jogador-routes.js';
 import { criarAmizadeRoutes } from './routes/amizade-routes.js';
 import { criarDuplaRoutes } from './routes/dupla-routes.js';
 import { criarPartidaRoutes } from './routes/partida-routes.js';
+import { criarCompetitivoRoutes } from './routes/competitivo-routes.js';
 import { criarNotificacaoRoutes } from './routes/notificacao-routes.js';
 import { criarMiddlewareAutenticacao } from './middlewares/autenticar.js';
 import { rotaNaoEncontrada, tratarErros } from './middlewares/tratar-erros.js';
@@ -53,6 +56,7 @@ function criarServicos(dependencias) {
     duplaRepository = new DuplaRepositoryMemoria(),
     partidaRepository = new PartidaRepositoryMemoria(),
     convitePartidaRepository = new ConvitePartidaRepositoryMemoria(),
+    lancamentoRepository = new LancamentoRepositoryMemoria(),
     notificacaoRepository = new NotificacaoRepositoryMemoria(),
     autenticacaoService,
     sessaoSegredo,
@@ -87,12 +91,29 @@ function criarServicos(dependencias) {
     notificacaoRepository,
     agora: relogio
   });
+  const jogoService = new JogoService({
+    partidaRepository,
+    conviteRepository: convitePartidaRepository,
+    lancamentoRepository,
+    jogadorRepository,
+    partidaService,
+    notificacaoRepository,
+    agora: relogio
+  });
+  const competitivoService = new CompetitivoService({
+    partidaRepository,
+    duplaRepository,
+    jogadorRepository,
+    agora: relogio
+  });
   return {
     servicoAutenticacao,
     jogadorService,
     amizadeService,
     duplaService,
     partidaService,
+    jogoService,
+    competitivoService,
     notificacaoRepository
   };
 }
@@ -133,7 +154,17 @@ export function criarApp(dependencias) {
   );
   app.use(
     '/api/partidas',
-    criarPartidaRoutes(new PartidaController(servicos.partidaService), exigirAutenticacao)
+    criarPartidaRoutes(
+      new PartidaController(servicos.partidaService, servicos.jogoService),
+      exigirAutenticacao
+    )
+  );
+  app.use(
+    '/api/competitivo',
+    criarCompetitivoRoutes(
+      new CompetitivoController(servicos.competitivoService),
+      exigirAutenticacao
+    )
   );
   app.use(
     '/api/notificacoes',

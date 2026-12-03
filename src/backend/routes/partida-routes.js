@@ -26,6 +26,11 @@ export function criarPartidaRoutes(controller, exigirAutenticacao) {
   router.patch('/:id', controller.alterar);
   router.delete('/:id', controller.excluir);
   router.post('/:id/entrar', controller.entrarEmEspera);
+  router.post('/:id/iniciar', controller.iniciar);
+  router.get('/:id/placar', controller.consultarPlacar);
+  router.post('/:id/pontos', controller.registrarPontos);
+  router.delete('/:id/pontos/ultimo', controller.desfazerPonto);
+  router.post('/:id/finalizar', controller.finalizar);
   router.post('/convites/:id/responder', controller.responderConvite);
   return router;
 }
