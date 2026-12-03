@@ -1,0 +1,13 @@
+rules_version = '2';
+
+// Regras de segurança do Cloud Firestore para o TrucoHub.
+// Todo o acesso ao banco é feito pelo backend Express via Firebase Admin SDK
+// (que ignora estas regras usando a conta de serviço). Nenhum cliente web
+// acessa o Firestore diretamente, então toda leitura e escrita direta é negada.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

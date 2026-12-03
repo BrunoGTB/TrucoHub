@@ -2,13 +2,17 @@
  * Casca de navegação comum às telas da área logada, como no protótipo do
  * Figma: sidebar no desktop e barra inferior no mobile.
  *
- * Cada página marca a sua aba com <body data-pagina="...">. Telas internas
- * (ex.: Editar perfil) usam data-subpagina: no mobile elas têm o botão de
- * voltar no lugar da barra inferior. Os módulos que ainda não existem
- * aparecem desabilitados.
+ * Exige sessão ativa (RF001.1): sem token salvo, redireciona para login.html.
+ * Para contas de Admin, exibe o item Administração no menu lateral (RF001 FA7).
  */
+import { chamarApi } from './api.js';
 import { criarAvatar } from './tela.js';
-import { lerJogadorAtual, salvarJogadorAtual } from './jogador-atual.js';
+import {
+  lerJogadorAtual,
+  lerTokenSessao,
+  limparSessao,
+  salvarJogadorAtual
+} from './jogador-atual.js';
 
 /** Itens de navegação; os sem href ainda não existem. */
 const ITENS = [
@@ -20,6 +24,49 @@ const ITENS = [
   { chave: 'ranking', rotulo: 'Ranking', mobile: false },
   { chave: 'perfil', rotulo: 'Perfil', href: 'perfil.html', mobile: true }
 ];
+
+/** Item exclusivo de contas com perfil ADMIN (RF001 FA7). */
+const ITEM_ADMIN = { chave: 'admin', rotulo: 'Administração', mobile: false };
+
+/**
+ * Redireciona para a tela Entrar se não houver sessão local (RF001.1).
+ * @returns {boolean}
+ */
+function verificarSessaoObrigatoria() {
+  if (lerTokenSessao() && lerJogadorAtual()) {
+    return true;
+  }
+  limparSessao();
+  window.location.replace('login.html?motivo=sessao');
+  return false;
+}
+
+/**
+ * Confirma no backend se a sessão continua válida e atualiza os dados locais.
+ */
+async function validarSessaoEmSegundoPlano() {
+  try {
+    const { jogador } = await chamarApi('/auth/sessao');
+    salvarJogadorAtual(jogador);
+    atualizarUsuario(jogador);
+  } catch (erro) {
+    console.error('Erro ao validar sessão:', erro);
+    limparSessao();
+    window.location.replace('login.html?motivo=sessao');
+  }
+}
+
+/**
+ * Lista os itens do menu conforme o perfil do jogador autenticado.
+ * @param {import('./jogador-atual.js').JogadorAtual | null} jogador
+ * @returns {typeof ITENS}
+ */
+function obterItensNavegacao(jogador) {
+  if (jogador?.perfil === 'ADMIN') {
+    return [...ITENS, ITEM_ADMIN];
+  }
+  return ITENS;
+}
 
 /**
  * Cria um ícone do Figma; a cor segue o texto (classes .icone-* no CSS).
@@ -90,32 +137,34 @@ export function atualizarUsuario(jogador) {
   }
 }
 
-/** Sai da conta: esquece o jogador em uso e volta para a Home. */
-export function sair() {
-  salvarJogadorAtual(null);
-  window.location.href = 'index.html';
+/**
+ * Encerra a sessão no backend, limpa os dados locais e volta para Entrar.
+ * @see RF001
+ */
+export async function sair() {
+  try {
+    await chamarApi('/auth/logout', { metodo: 'POST', redirecionarSemSessao: false });
+  } catch (erro) {
+    console.error('Erro ao encerrar sessão:', erro);
+  }
+  limparSessao();
+  window.location.href = 'login.html';
 }
 
 /**
  * Bloco do jogador no rodapé da sidebar: avatar, nome e "Sair".
- * Sem jogador em uso, mostra "Visitante" e o link para criar conta.
  * @returns {HTMLDivElement}
  */
 function criarUsuario() {
   const jogador = lerJogadorAtual();
   const nome = document.createElement('div');
   nome.className = 'usuario-nome';
-  nome.textContent = jogador?.nome ?? 'Visitante';
-  const acao = document.createElement(jogador ? 'button' : 'a');
+  nome.textContent = jogador?.nome ?? 'Jogador';
+  const acao = document.createElement('button');
   acao.className = 'usuario-acao';
-  if (jogador) {
-    acao.type = 'button';
-    acao.textContent = 'Sair';
-    acao.addEventListener('click', sair);
-  } else {
-    acao.href = 'cadastro.html';
-    acao.textContent = 'Criar conta';
-  }
+  acao.type = 'button';
+  acao.textContent = 'Sair';
+  acao.addEventListener('click', sair);
   const textos = document.createElement('div');
   textos.append(nome, acao);
   const bloco = document.createElement('div');
@@ -126,13 +175,14 @@ function criarUsuario() {
 
 /** @returns {HTMLElement} Sidebar do desktop. */
 function criarSidebar() {
+  const jogador = lerJogadorAtual();
   const marca = document.createElement('div');
   marca.className = 'marca';
   marca.append(criarLogo());
   const menu = document.createElement('nav');
   menu.className = 'menu';
   menu.setAttribute('aria-label', 'Navegação principal');
-  menu.append(...ITENS.map((item) => criarItem(item, 'item-menu')));
+  menu.append(...obterItensNavegacao(jogador).map((item) => criarItem(item, 'item-menu')));
   const sidebar = document.createElement('aside');
   sidebar.className = 'sidebar';
   sidebar.append(marca, menu, criarUsuario());
@@ -160,4 +210,7 @@ function montarCasca() {
   }
 }
 
-montarCasca();
+if (verificarSessaoObrigatoria()) {
+  montarCasca();
+  validarSessaoEmSegundoPlano();
+}

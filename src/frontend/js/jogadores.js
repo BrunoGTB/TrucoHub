@@ -3,7 +3,7 @@
  */
 import { chamarApi } from './utils/api.js';
 import { criarAvatar, exibirMensagem } from './utils/tela.js';
-import { ehJogadorAtual } from './utils/jogador-atual.js';
+import { ehJogadorAtual, lerTokenSessao } from './utils/jogador-atual.js';
 
 /** Espera depois da última tecla antes de buscar. */
 const ESPERA_DIGITACAO_MS = 300;
@@ -73,7 +73,7 @@ function descreverResultado(quantidade, texto) {
  */
 async function buscarJogadores(texto = '') {
   try {
-    const jogadores = await chamarApi(`?busca=${encodeURIComponent(texto)}`);
+    const jogadores = await chamarApi(`/jogadores?busca=${encodeURIComponent(texto)}`);
     resumoBusca.textContent = descreverResultado(jogadores.length, texto);
     listaJogadores.replaceChildren(...jogadores.map(criarLinhaJogador));
   } catch (erro) {
@@ -93,4 +93,6 @@ campoBusca.addEventListener('input', () => {
   temporizadorBusca = setTimeout(() => buscarJogadores(texto), ESPERA_DIGITACAO_MS);
 });
 
-buscarJogadores();
+if (lerTokenSessao()) {
+  buscarJogadores();
+}
