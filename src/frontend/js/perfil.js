@@ -1,9 +1,5 @@
 /**
- * Script da tela Perfil do jogador (perfil.html, tela T07 do protótipo, RF003).
- *
- * O perfil aberto é o do parâmetro ?id= (vindo da busca) ou, sem ele, o do
- * jogador autenticado. No próprio perfil aparecem "Editar perfil" (T17) e "Sair";
- * no perfil de outro jogador, "Adicionar amigo" (módulo ainda não existe).
+ * Script da tela Perfil do jogador (perfil.html, tela T07 do protótipo, RF003, RF006).
  */
 import { chamarApi } from './utils/api.js';
 import { criarAvatar, exibirMensagem, formatarMesAno } from './utils/tela.js';
@@ -16,11 +12,13 @@ import {
 import { sair } from './utils/layout.js';
 
 const idPerfil = new URLSearchParams(window.location.search).get('id') ?? lerJogadorAtual()?.id;
+const botaoAmizade = document.querySelector('#botao-amizade');
+
+let estadoRelacao = { tipo: 'nenhum', idAmizade: null };
 
 /**
  * Mostra os dados do jogador no cartão do perfil.
- * @param {{ id: string, nome: string, apelido: string, fotoUrl?: string|null,
- *           dataCadastro?: string }} jogador
+ * @param {object} jogador
  */
 function preencherPerfil(jogador) {
   const proprio = ehJogadorAtual(jogador.id);
@@ -38,6 +36,31 @@ function preencherPerfil(jogador) {
   }
 }
 
+/** Atualiza o texto do botão de amizade conforme a relação com o jogador exibido. */
+async function atualizarEstadoAmizade(idAlvo) {
+  const dados = await chamarApi('/amizades');
+  const amigo = dados.amigos.find((item) => item.jogador.id === idAlvo);
+  if (amigo) {
+    estadoRelacao = { tipo: 'amigo', idAmizade: amigo.id };
+    botaoAmizade.textContent = 'Amigos (desfazer)';
+    return;
+  }
+  const enviado = dados.pedidosEnviados.find((item) => item.jogador.id === idAlvo);
+  if (enviado) {
+    estadoRelacao = { tipo: 'enviado', idAmizade: enviado.id };
+    botaoAmizade.textContent = 'Pedido enviado';
+    return;
+  }
+  const recebido = dados.pedidosRecebidos.find((item) => item.jogador.id === idAlvo);
+  if (recebido) {
+    estadoRelacao = { tipo: 'recebido', idAmizade: recebido.id };
+    botaoAmizade.textContent = 'Aceitar amizade';
+    return;
+  }
+  estadoRelacao = { tipo: 'nenhum', idAmizade: null };
+  botaoAmizade.textContent = 'Adicionar amigo';
+}
+
 /** Carrega o perfil da API; sem id, mostra o aviso de nenhum perfil. */
 async function carregarPerfil() {
   if (!idPerfil) {
@@ -45,13 +68,40 @@ async function carregarPerfil() {
     return;
   }
   try {
-    preencherPerfil(await chamarApi(`/jogadores/${encodeURIComponent(idPerfil)}`));
+    const jogador = await chamarApi(`/jogadores/${encodeURIComponent(idPerfil)}`);
+    preencherPerfil(jogador);
+    if (!ehJogadorAtual(jogador.id)) {
+      await atualizarEstadoAmizade(jogador.id);
+    }
     document.querySelector('#conteudo-perfil').hidden = false;
   } catch (erro) {
     exibirMensagem(erro.message, 'erro');
     document.querySelector('#sem-jogador').hidden = false;
   }
 }
+
+botaoAmizade.addEventListener('click', async () => {
+  try {
+    if (estadoRelacao.tipo === 'nenhum') {
+      await chamarApi('/amizades', { metodo: 'POST', corpo: { idDestinatario: idPerfil } });
+      exibirMensagem('Pedido de amizade enviado!', 'sucesso');
+    } else if (estadoRelacao.tipo === 'recebido') {
+      await chamarApi(`/amizades/${encodeURIComponent(estadoRelacao.idAmizade)}/responder`, {
+        metodo: 'POST',
+        corpo: { aceitar: true }
+      });
+      exibirMensagem('Agora vocês são amigos!', 'sucesso');
+    } else {
+      await chamarApi(`/amizades/${encodeURIComponent(estadoRelacao.idAmizade)}`, {
+        metodo: 'DELETE'
+      });
+      exibirMensagem('Pedido cancelado ou amizade desfeita.', 'sucesso');
+    }
+    await atualizarEstadoAmizade(idPerfil);
+  } catch (erro) {
+    exibirMensagem(erro.message, 'erro');
+  }
+});
 
 document.querySelector('#botao-sair').addEventListener('click', sair);
 

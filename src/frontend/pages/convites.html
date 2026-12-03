@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Convites e notificações | TrucoHub</title>
+  <script type="module" src="js/utils/layout.js"></script>
+  <script type="module" src="js/convites.js"></script>
+</head>
+<body data-pagina="amigos" data-subpagina>
+  <!-- T06 – Convites e notificações (RF006, RF007, RF009, RF010). -->
+  <main class="principal">
+    <header class="cabecalho-pagina com-voltar">
+      <a class="voltar" href="index.html">
+        <span class="icone icone-voltar" aria-hidden="true"></span><span>Home</span>
+      </a>
+      <div>
+        <h1>Convites e notificações</h1>
+        <p class="subtitulo so-desktop">Responda aos pedidos de amizade e convites de dupla.</p>
+      </div>
+    </header>
+
+    <p id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></p>
+
+    <section class="secao" aria-labelledby="titulo-convites-dupla">
+      <h2 id="titulo-convites-dupla" class="titulo-secao">Convites de dupla</h2>
+      <ul id="lista-convites-dupla" class="lista-cards"></ul>
+      <p id="sem-convites-dupla" class="vazio" hidden>Nenhum convite de dupla pendente.</p>
+    </section>
+
+    <section class="secao" aria-labelledby="titulo-pedidos-amizade">
+      <h2 id="titulo-pedidos-amizade" class="titulo-secao">Pedidos de amizade</h2>
+      <ul id="lista-pedidos-amizade" class="lista-pessoas"></ul>
+      <p id="sem-pedidos-amizade" class="vazio" hidden>Nenhum pedido de amizade pendente.</p>
+    </section>
+
+    <section class="secao" aria-labelledby="titulo-avisos">
+      <div class="acoes">
+        <h2 id="titulo-avisos" class="titulo-secao">Avisos</h2>
+        <button id="botao-marcar-lidas" type="button" class="botao-link">
+          Marcar como lidos
+        </button>
+      </div>
+      <ul id="lista-notificacoes" class="lista-cards"></ul>
+      <p id="sem-notificacoes" class="vazio" hidden>Nenhuma notificação por enquanto.</p>
+    </section>
+  </main>
+</body>
+</html>

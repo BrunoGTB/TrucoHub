@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Amigos | TrucoHub</title>
+  <script type="module" src="js/utils/layout.js"></script>
+  <script type="module" src="js/amigos.js"></script>
+</head>
+<body data-pagina="amigos">
+  <!-- T04 – Amigos (RF008). -->
+  <main class="principal">
+    <header class="cabecalho-pagina">
+      <div>
+        <h1>Amigos</h1>
+        <p class="subtitulo">Gerencie sua rede de amigos e pedidos pendentes.</p>
+      </div>
+      <div class="acoes-cabecalho">
+        <a class="botao secundario" href="convites.html">Convites</a>
+        <a class="botao" href="jogadores.html">Buscar jogadores</a>
+      </div>
+    </header>
+
+    <p id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></p>
+
+    <section class="secao" aria-labelledby="titulo-pedidos">
+      <h2 id="titulo-pedidos" class="titulo-secao">Pedidos pendentes</h2>
+      <ul id="lista-pedidos" class="lista-pessoas"></ul>
+      <p id="sem-pedidos" class="vazio" hidden>Nenhum pedido de amizade pendente.</p>
+    </section>
+
+    <section class="secao" aria-labelledby="titulo-amigos">
+      <h2 id="titulo-amigos" class="titulo-secao">Meus amigos</h2>
+      <ul id="lista-amigos" class="lista-pessoas"></ul>
+      <div id="sem-amigos" class="painel pilha" hidden>
+        <p class="texto-suave">Você ainda não tem amigos.</p>
+        <div class="acoes">
+          <a class="botao" href="jogadores.html">Buscar jogadores</a>
+        </div>
+      </div>
+    </section>
+
+    <dialog id="dialogo-desfazer" class="dialogo" aria-labelledby="titulo-desfazer">
+      <form method="dialog" class="pilha">
+        <h2 id="titulo-desfazer">Desfazer amizade?</h2>
+        <p id="texto-desfazer" class="texto-suave"></p>
+        <div class="acoes">
+          <button value="cancelar" class="botao fantasma" autofocus>Cancelar</button>
+          <button value="confirmar" class="botao perigo cheio">Desfazer amizade</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>
