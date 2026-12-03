@@ -76,7 +76,7 @@ O CRUD de uma tabela é a conta do Jogador (RF002 a RF005). O CRUD de três tabe
 | NF005 | Exibir o conteúdo principal de cada tela em até 3 s (Lighthouse 12, conexão de 10 Mbps). |
 | NF006 | Mostrar aos participantes cada lançamento de pontos em até 2 s. |
 | NF007 | Expirar convites sem resposta entre 180 e 190 s após o envio. |
-| NF008 | Guardar senhas apenas como hash scrypt (Firebase Authentication). |
+| NF008 | Guardar senhas apenas como hash scrypt (na API, com sessão via token assinado HMAC-SHA256). |
 | NF009 | Trafegar os dados por HTTPS com TLS 1.2 ou superior. |
 | NF010 | Encerrar a sessão após 30 minutos sem interação. |
 | NF011 | Bloquear o login de um e-mail por 15 minutos após 5 senhas incorretas seguidas. |
@@ -152,45 +152,57 @@ Esse comando instalará as dependências declaradas no arquivo `package.json`.
 
 ### 3.3. Configuração do ambiente
 
-Configure as variáveis de ambiente e as credenciais do projeto Firebase (Authentication e Cloud Firestore).
+Configure as variáveis de ambiente (por exemplo em `.env` local ou nas variáveis do Netlify):
+
+- `BANCO_DADOS`: `memoria` (padrão local/testes) ou `firestore` (produção).
+- `SESSAO_SEGREDO`: segredo usado para assinar tokens de sessão (`HMAC-SHA256`).
+- `ADMIN_EMAIL` e `ADMIN_SENHA`: credenciais opcionais do administrador inicial no modo `memoria`.
+- `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL` e `FIREBASE_PRIVATE_KEY`: credenciais da conta de serviço do Firebase Admin quando `BANCO_DADOS=firestore` (com acesso direto ao cliente bloqueado em `firestore.rules`).
 
 Não envie arquivos com credenciais ou informações sensíveis para o repositório público.
 
 ### 3.4. Execução do projeto
 
-O comando de inicialização deverá ser definido de acordo com os scripts configurados no `package.json`.
-
-Exemplo de comando, caso exista o script correspondente:
+Para rodar o servidor localmente:
 
 ```bash
 npm run dev
 ```
 
-Após a inicialização, acesse pelo navegador a URL informada pelo servidor de desenvolvimento.
+Para executar os testes unitários e de integração da API, a medição de cobertura e os testes de validação com Playwright:
+
+```bash
+npm test
+npm run test:cobertura
+npm run test:validacao
+```
+
+Após iniciar com `npm run dev` ou `npm start`, acesse pelo navegador a URL informada pelo servidor (padrão `http://localhost:3000`).
 
 ---
 
 ## 4. TECNOLOGIAS
 
-As seguintes tecnologias foram definidas para o desenvolvimento do TrucoHub:
+As seguintes tecnologias foram definidas e utilizadas no desenvolvimento do TrucoHub:
 
 | Tecnologia | Versão | Finalidade |
 |---|---|---|
-| HTML | 5 | Estruturação das páginas web. |
-| CSS | 3 | Estilização e apresentação da interface. |
-| JavaScript | ES17 (ECMAScript 2026) | Implementação da lógica e interatividade da aplicação. |
-| Node.js | 26.13.0 | Ambiente de execução JavaScript. |
-| Firebase Authentication | — | Login com e-mail e senha. |
-| Cloud Firestore | — | Banco de dados. |
-| Firebase CLI | 15.35.0 | Gerenciamento e configuração dos serviços Firebase. |
-| Netlify | — | Hospedagem do site. |
+| HTML | 5 | Estruturação das 20 páginas web. |
+| CSS | 3 | Estilização e apresentação da interface responsiva. |
+| JavaScript | ES17 (ECMAScript 2026) | Lógica da interface, API e regras de negócio. |
+| Node.js | >= 22.9 | Ambiente de execução JavaScript e executor nativo de testes (`node --test`). |
+| Express | ^5.1.0 | Framework HTTP da API REST (`src/backend`). |
+| Sessão própria (`scrypt` + `HMAC-SHA256`) | — | Hash de senhas, token de sessão no cabeçalho `X-Sessao-Token` e bloqueio após 5 falhas. |
+| Cloud Firestore (`firebase-admin`) | ^13.0.0 | Banco de dados NoSQL em nuvem com regras em `firestore.rules`. |
+| Playwright (`@playwright/test`) | ^1.65.2 | Testes de validação ponta a ponta no navegador e captura de evidências. |
+| Netlify & `serverless-http` | ^3.2.0 | Hospedagem do front-end estático e publicação da API em Netlify Functions. |
 | Figma | — | Prototipação das telas. |
 
 ---
 
 ## 5. ORGANIZAÇÃO DO PROJETO
 
-O TrucoHub será organizado de maneira modular, buscando facilitar a manutenção, a compreensão do código e a evolução das funcionalidades.
+O TrucoHub é organizado de maneira modular em camadas (rotas, controladores, serviços, repositórios, modelos e telas desacopladas), facilitando a manutenção, os testes automatizados e a evolução das funcionalidades.
 
 ### 5.1. Estrutura de pastas
 
@@ -198,8 +210,8 @@ O TrucoHub será organizado de maneira modular, buscando facilitar a manutençã
 TrucoHub/
 │
 ├── docs/
-│   ├── backend/              # documentação do CRUD de Jogador
-│   ├── deploy/               # deploy no Netlify com Firebase
+│   ├── backend/              # documentação das APIs (Jogador, Partida e módulos)
+│   ├── deploy/               # deploy no Netlify com Firestore e variáveis de sessão/admin
 │   ├── diagramas/            # classes, pacotes, sequência e implantação
 │   └── requisitos/
 │       └── Documento_de_Requisitos_TrucoHub.pdf
@@ -216,48 +228,57 @@ TrucoHub/
 │
 ├── public/
 │   └── assets/
-│       ├── icons/
-│       └── images/
+│       ├── icons/            # ícones SVG da barra lateral e ações
+│       └── images/           # logotipo do TrucoHub
 │
 ├── src/
 │   ├── backend/
-│   │   ├── controllers/
-│   │   ├── errors/
-│   │   ├── middlewares/
-│   │   ├── models/
-│   │   ├── repositories/
-│   │   ├── routes/
-│   │   ├── services/
-│   │   ├── utils/
+│   │   ├── controllers/      # autenticacao, jogador, amizade, dupla, partida, competitivo, notificacao, admin
+│   │   ├── errors/           # AppError
+│   │   ├── middlewares/      # autenticar, tratar-erros
+│   │   ├── models/           # jogador, amizade, dupla, partida, convite-partida, lancamento, notificacao
+│   │   ├── repositories/     # versões -memoria e -firestore dos 7 modelos
+│   │   ├── routes/           # módulos de rotas da API REST
+│   │   ├── services/         # autenticacao, jogador, amizade, dupla, partida, jogo, competitivo, admin
+│   │   ├── utils/            # senha (scrypt) e sessao (HMAC-SHA256)
 │   │   ├── app.js
 │   │   └── server.js
 │   │
-│   ├── config/
+│   ├── config/               # ambiente.js, banco-dados.js, firebase.js
 │   │
 │   └── frontend/
 │       ├── css/
 │       │   └── style.css
 │       ├── js/
-│       │   ├── utils/
-│       │   └── <um script por tela>.js
+│       │   ├── utils/        # api.js, tela.js, jogador-atual.js, layout.js
+│       │   └── <20 scripts das telas>.js
 │       └── pages/
-│           └── <uma página por tela>.html
+│           └── <20 páginas HTML>.html
+│
+├── teste/
+│   ├── capturas/             # 17 capturas de tela dos casos de validação (ct01 a ct17)
+│   ├── analise-cobertura.md  # relatório de cobertura de testes (código de negócio)
+│   └── casos-de-teste-validacao.md
 │
 ├── tests/
-│   ├── e2e/
-│   └── unit/
+│   ├── e2e/                  # testes de integração da API (6 suítes)
+│   ├── unit/                 # testes unitários dos serviços (8 suítes)
+│   └── validacao/            # testes de interface e fluxos no navegador com Playwright (5 specs)
 │
 ├── .gitignore
+├── firebase.json
+├── firestore.rules
 ├── netlify.toml
 ├── package.json
+├── playwright.config.js
 └── README.md
 ```
 
 ### 5.2. Descrição dos diretórios
 
 - **`docs/`**: documentação do projeto.
-  - **`backend/`**: documentação do CRUD de Jogador (rotas, regras e telas).
-  - **`deploy/`**: como publicar o site e a API no Netlify com o Firebase.
+  - **`backend/`**: documentação da API e das telas (Jogador, Autenticação, Amizade, Dupla, Partida, Jogo, Ranking e Administração).
+  - **`deploy/`**: como publicar o site e a API no Netlify com o Firestore e configurar sessão e administrador.
   - **`diagramas/`**: diagramas de classes, pacotes, sequência e implantação.
   - **`requisitos/`**: documento de requisitos (casos de uso, requisitos não funcionais, rastreabilidade com o protótipo e dicionário de dados).
 - **`netlify/functions/`**: a função do Netlify que publica a API (`/api/*`).
@@ -265,12 +286,14 @@ TrucoHub/
   - **`registros/`**: um arquivo por verificação dos requisitos, nomeado `verificacao-AAAA-MM-DD.md` com a data em que foi feita. Cada registro traz o resultado de cada requisito nas regras e o nome do revisor, que deve ser um integrante diferente do autor dos requisitos.
 - **`public/`**: arquivos estáticos utilizados pela aplicação, como ícones e imagens.
 - **`src/`**: contém o código-fonte principal do sistema.
-  - **`backend/`**: componentes responsáveis pelas regras de negócio e processamento das requisições.
-  - **`config/`**: configurações necessárias para o funcionamento da aplicação.
-  - **`frontend/`**: arquivos responsáveis pela interface e interação com o usuário (estilos, scripts e páginas). Cada tela do protótipo tem uma página em `pages/` e um script em `js/`; o que várias telas usam fica em `js/utils/`.
+  - **`backend/`**: componentes responsáveis pelas regras de negócio, autenticação por sessão, controle de permissões e processamento das requisições.
+  - **`config/`**: configurações de variáveis de ambiente, seleção de persistência (`memoria` ou `firestore`) e inicialização do Firebase Admin.
+  - **`frontend/`**: 20 páginas em `pages/`, 20 scripts em `js/`, utilitários compartilhados em `js/utils/` e folha de estilos em `css/style.css`.
+- **`teste/`**: evidências e relatórios da Sprint 3 (casos de teste de validação, análise de cobertura e capturas `ct01` a `ct17`).
 - **`tests/`**: arquivos relacionados aos testes automatizados.
-  - **`e2e/`**: testes automatizados de ponta a ponta.
-  - **`unit/`**: testes unitários.
+  - **`e2e/`**: testes automatizados da API REST de ponta a ponta.
+  - **`unit/`**: testes unitários dos serviços de negócio.
+  - **`validacao/`**: testes automatizados no navegador com Playwright cobrindo todos os fluxos de usuário.
 
 ---
 
