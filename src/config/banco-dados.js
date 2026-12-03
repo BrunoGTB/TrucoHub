@@ -13,12 +13,14 @@ import {
   ConvitePartidaRepositoryMemoria
 } from '../backend/repositories/convite-partida-repository-memoria.js';
 import {
+  LancamentoRepositoryMemoria
+} from '../backend/repositories/lancamento-repository-memoria.js';
+import {
   NotificacaoRepositoryMemoria
 } from '../backend/repositories/notificacao-repository-memoria.js';
 
 /**
  * Cria o repository de jogadores do banco configurado.
- * O Firestore é importado sob demanda, para o modo memória não exigir credenciais.
  * @returns {Promise<object>}
  */
 export async function criarJogadorRepository() {
@@ -46,6 +48,7 @@ export async function criarRepositorios() {
     duplaRepository: new DuplaRepositoryMemoria(),
     partidaRepository: new PartidaRepositoryMemoria(),
     convitePartidaRepository: new ConvitePartidaRepositoryMemoria(),
+    lancamentoRepository: new LancamentoRepositoryMemoria(),
     notificacaoRepository: new NotificacaoRepositoryMemoria()
   };
 }
@@ -60,6 +63,7 @@ async function criarRepositoriosFirestore() {
     { DuplaRepositoryFirestore },
     { PartidaRepositoryFirestore },
     { ConvitePartidaRepositoryFirestore },
+    { LancamentoRepositoryFirestore },
     { NotificacaoRepositoryFirestore }
   ] = await Promise.all([
     import('../backend/repositories/jogador-repository-firestore.js'),
@@ -67,6 +71,7 @@ async function criarRepositoriosFirestore() {
     import('../backend/repositories/dupla-repository-firestore.js'),
     import('../backend/repositories/partida-repository-firestore.js'),
     import('../backend/repositories/convite-partida-repository-firestore.js'),
+    import('../backend/repositories/lancamento-repository-firestore.js'),
     import('../backend/repositories/notificacao-repository-firestore.js')
   ]);
   return {
@@ -75,6 +80,7 @@ async function criarRepositoriosFirestore() {
     duplaRepository: new DuplaRepositoryFirestore(firestore),
     partidaRepository: new PartidaRepositoryFirestore(firestore),
     convitePartidaRepository: new ConvitePartidaRepositoryFirestore(firestore),
+    lancamentoRepository: new LancamentoRepositoryFirestore(firestore),
     notificacaoRepository: new NotificacaoRepositoryFirestore(firestore)
   };
 }
