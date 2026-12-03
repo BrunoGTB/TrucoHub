@@ -9,7 +9,7 @@
  */
 import serverless from 'serverless-http';
 import { criarApp } from '../../src/backend/app.js';
-import { criarJogadorRepository } from '../../src/config/banco-dados.js';
+import { criarRepositorios } from '../../src/config/banco-dados.js';
 
 /**
  * O serverless-http entrega o corpo como Buffer, e o express.json() não o lê de novo.
@@ -32,7 +32,7 @@ function converterCorpoJson(requisicao) {
 /** Respostas HTTP que não têm corpo (No Content e Not Modified). */
 const STATUS_SEM_CORPO = [204, 304];
 
-const app = criarApp({ jogadorRepository: await criarJogadorRepository() });
+const app = criarApp(await criarRepositorios());
 const executarApp = serverless(app, { request: converterCorpoJson });
 
 /**
