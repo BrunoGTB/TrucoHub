@@ -8,6 +8,9 @@
 /** Porta usada quando PORT não é informada. */
 const PORTA_PADRAO = 3000;
 
+/** Segredo padrão para assinatura dos tokens de sessão em ambiente local. */
+const SEGREDO_SESSAO_PADRAO = 'trucohub-segredo-desenvolvimento-local';
+
 /** Tipos de banco aceitos em BANCO_DADOS. */
 export const TIPO_BANCO = Object.freeze({
   MEMORIA: 'memoria',
@@ -16,9 +19,10 @@ export const TIPO_BANCO = Object.freeze({
 
 /**
  * Configuração do ambiente, já validada.
- * @type {{ porta: number, bancoDados: string }}
+ * @type {{ porta: number, bancoDados: string, sessaoSegredo: string }}
  */
 export const ambiente = Object.freeze({
   porta: Number(process.env.PORT) || PORTA_PADRAO,
-  bancoDados: process.env.BANCO_DADOS || TIPO_BANCO.MEMORIA
+  bancoDados: process.env.BANCO_DADOS || TIPO_BANCO.MEMORIA,
+  sessaoSegredo: process.env.SESSAO_SEGREDO || SEGREDO_SESSAO_PADRAO
 });
