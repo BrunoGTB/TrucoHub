@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Formar dupla | TrucoHub</title>
+  <script type="module" src="js/utils/layout.js"></script>
+  <script type="module" src="js/formar-dupla.js"></script>
+</head>
+<body data-pagina="duplas" data-subpagina>
+  <!-- T09 – Formar dupla (RF009). -->
+  <main class="principal">
+    <header class="cabecalho-pagina com-voltar">
+      <a class="voltar" href="duplas.html">
+        <span class="icone icone-voltar" aria-hidden="true"></span><span>Minhas duplas</span>
+      </a>
+      <div>
+        <h1>Formar dupla</h1>
+        <p class="subtitulo so-desktop">Escolha um amigo e dê um nome para a dupla.</p>
+      </div>
+    </header>
+
+    <p id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></p>
+
+    <section id="sem-amigos" class="painel pilha" hidden>
+      <p class="texto-suave">Adicione amigos para formar uma dupla.</p>
+      <div class="acoes">
+        <a class="botao" href="jogadores.html">Buscar jogadores</a>
+      </div>
+    </section>
+
+    <section id="painel-form" class="painel largura-busca" hidden aria-label="Dados da dupla">
+      <form id="form-dupla" novalidate>
+        <label class="campo">Parceiro (amigo)
+          <select name="idParceiro" required>
+            <option value="">Selecione um amigo</option>
+          </select>
+        </label>
+        <label class="campo">Nome da dupla
+          <input name="nome" maxlength="40" placeholder="Ex.: Reis do Zap" required>
+        </label>
+        <div class="acoes">
+          <button type="submit" class="botao">Enviar convite</button>
+          <a class="botao fantasma" href="duplas.html">Cancelar</a>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

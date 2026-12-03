@@ -526,7 +526,8 @@ form {
   color: var(--cor-texto-suave);
 }
 
-.campo input {
+.campo input,
+.campo select {
   min-height: var(--altura-minima-toque);
   padding: 14px;
   background: var(--cor-superficie-2);
@@ -542,7 +543,8 @@ form {
   color: var(--cor-texto-suave);
 }
 
-.campo input:focus {
+.campo input:focus,
+.campo select:focus {
   outline: none;
   border-color: var(--cor-dourado);
 }
@@ -773,9 +775,81 @@ form {
 }
 
 .linha-pessoa .botao {
-  min-height: 40px;
-  padding: 8px 14px;
+  min-height: var(--altura-minima-toque);
+  padding: 10px 16px;
   font-size: 14px;
+}
+
+/* ---------- Abas, filtros e listas da Sprint 3 ---------- */
+
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.aba-filtro {
+  min-height: var(--altura-minima-toque);
+  padding: 10px 16px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+  cursor: pointer;
+}
+
+.aba-filtro.ativa {
+  background: var(--cor-dourado);
+  border-color: var(--cor-dourado);
+  color: var(--cor-sobre-dourado);
+}
+
+.lista-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-linha);
+}
+
+.card-item .info {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.card-item .titulo {
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.card-item .detalhe {
+  font-size: 13px;
+  color: var(--cor-texto-suave);
+}
+
+.etiqueta.erro {
+  border-color: var(--cor-erro);
+  color: var(--cor-erro);
 }
 
 @media (min-width: 900px) {

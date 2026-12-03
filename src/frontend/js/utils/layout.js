@@ -17,8 +17,8 @@ import {
 /** Itens de navegação; os sem href ainda não existem. */
 const ITENS = [
   { chave: 'home', rotulo: 'Home', href: 'index.html', mobile: true },
-  { chave: 'amigos', rotulo: 'Amigos', href: 'jogadores.html', mobile: true },
-  { chave: 'duplas', rotulo: 'Duplas', mobile: true },
+  { chave: 'amigos', rotulo: 'Amigos', href: 'amigos.html', mobile: true },
+  { chave: 'duplas', rotulo: 'Duplas', href: 'duplas.html', mobile: true },
   { chave: 'partidas', rotulo: 'Partidas', mobile: true },
   { chave: 'espera', rotulo: 'Em espera', mobile: false },
   { chave: 'ranking', rotulo: 'Ranking', mobile: false },
