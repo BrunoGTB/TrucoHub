@@ -83,13 +83,17 @@ function estaVazio(valor) {
 export class JogadorService {
   /** @type {import('../repositories/jogador-repository-memoria.js').JogadorRepositoryMemoria} */
   #repository;
+  /** @type {object|null} */
+  #amizadeRepository;
 
   /**
    * @param {object} repository Qualquer repository com a interface de jogador
    *   (JogadorRepositoryFirestore ou JogadorRepositoryMemoria).
+   * @param {{ amizadeRepository?: object }} [dependencias]
    */
-  constructor(repository) {
+  constructor(repository, dependencias = {}) {
     this.#repository = repository;
+    this.#amizadeRepository = dependencias.amizadeRepository ?? null;
   }
 
   /**
@@ -235,6 +239,9 @@ export class JogadorService {
       throw new ErroSenhaIncorreta();
     }
     await this.#repository.atualizar(jogador.id, { dataExclusao: new Date() });
+    if (this.#amizadeRepository) {
+      await this.#amizadeRepository.excluirPorJogador(jogador.id);
+    }
   }
 
   /**
