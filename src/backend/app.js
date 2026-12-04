@@ -10,6 +10,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AmizadeRepositoryMemoria } from './repositories/amizade-repository-memoria.js';
 import { DuplaRepositoryMemoria } from './repositories/dupla-repository-memoria.js';
+import { PartidaRepositoryMemoria } from './repositories/partida-repository-memoria.js';
+import {
+  ConvitePartidaRepositoryMemoria
+} from './repositories/convite-partida-repository-memoria.js';
 import {
   NotificacaoRepositoryMemoria
 } from './repositories/notificacao-repository-memoria.js';
@@ -17,15 +21,18 @@ import { AutenticacaoService } from './services/autenticacao-service.js';
 import { JogadorService } from './services/jogador-service.js';
 import { AmizadeService } from './services/amizade-service.js';
 import { DuplaService } from './services/dupla-service.js';
+import { PartidaService } from './services/partida-service.js';
 import { AutenticacaoController } from './controllers/autenticacao-controller.js';
 import { JogadorController } from './controllers/jogador-controller.js';
 import { AmizadeController } from './controllers/amizade-controller.js';
 import { DuplaController } from './controllers/dupla-controller.js';
+import { PartidaController } from './controllers/partida-controller.js';
 import { NotificacaoController } from './controllers/notificacao-controller.js';
 import { criarAutenticacaoRoutes } from './routes/autenticacao-routes.js';
 import { criarJogadorRoutes } from './routes/jogador-routes.js';
 import { criarAmizadeRoutes } from './routes/amizade-routes.js';
 import { criarDuplaRoutes } from './routes/dupla-routes.js';
+import { criarPartidaRoutes } from './routes/partida-routes.js';
 import { criarNotificacaoRoutes } from './routes/notificacao-routes.js';
 import { criarMiddlewareAutenticacao } from './middlewares/autenticar.js';
 import { rotaNaoEncontrada, tratarErros } from './middlewares/tratar-erros.js';
@@ -44,6 +51,8 @@ function criarServicos(dependencias) {
     jogadorRepository,
     amizadeRepository = new AmizadeRepositoryMemoria(),
     duplaRepository = new DuplaRepositoryMemoria(),
+    partidaRepository = new PartidaRepositoryMemoria(),
+    convitePartidaRepository = new ConvitePartidaRepositoryMemoria(),
     notificacaoRepository = new NotificacaoRepositoryMemoria(),
     autenticacaoService,
     sessaoSegredo,
@@ -52,7 +61,11 @@ function criarServicos(dependencias) {
   const relogio = agora ? () => new Date(agora()) : () => new Date();
   const servicoAutenticacao = autenticacaoService
     ?? new AutenticacaoService(jogadorRepository, { segredo: sessaoSegredo, agora });
-  const jogadorService = new JogadorService(jogadorRepository, { amizadeRepository });
+  const jogadorService = new JogadorService(jogadorRepository, {
+    amizadeRepository,
+    partidaRepository,
+    duplaRepository
+  });
   const amizadeService = new AmizadeService(
     amizadeRepository,
     jogadorRepository,
@@ -65,11 +78,21 @@ function criarServicos(dependencias) {
     notificacaoRepository,
     agora: relogio
   });
+  const partidaService = new PartidaService({
+    partidaRepository,
+    duplaRepository,
+    jogadorRepository,
+    conviteRepository: convitePartidaRepository,
+    amizadeService,
+    notificacaoRepository,
+    agora: relogio
+  });
   return {
     servicoAutenticacao,
     jogadorService,
     amizadeService,
     duplaService,
+    partidaService,
     notificacaoRepository
   };
 }
@@ -107,6 +130,10 @@ export function criarApp(dependencias) {
   app.use(
     '/api/duplas',
     criarDuplaRoutes(new DuplaController(servicos.duplaService), exigirAutenticacao)
+  );
+  app.use(
+    '/api/partidas',
+    criarPartidaRoutes(new PartidaController(servicos.partidaService), exigirAutenticacao)
   );
   app.use(
     '/api/notificacoes',

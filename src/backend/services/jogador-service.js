@@ -12,6 +12,7 @@ import {
   estaExcluido,
   paraRespostaPublica
 } from '../models/jogador.js';
+import { STATUS_PARTIDA_ABERTA } from '../models/partida.js';
 import {
   ErroConflito,
   ErroNaoEncontrado,
@@ -37,7 +38,8 @@ export const MENSAGENS = Object.freeze({
   NADA_PARA_ALTERAR: 'Informe ao menos um campo para alterar.',
   SENHA_OBRIGATORIA_EXCLUSAO: 'Digite sua senha para confirmar.',
   SENHA_ATUAL_OBRIGATORIA: 'Digite a senha atual para trocar a senha.',
-  JOGADOR_NAO_ENCONTRADO: 'Jogador não encontrado.'
+  JOGADOR_NAO_ENCONTRADO: 'Jogador não encontrado.',
+  PARTIDA_EM_ABERTO_EXCLUSAO: 'Finalize ou exclua suas partidas antes de excluir a conta.'
 });
 
 /** Formato simples de e-mail: algo@dominio.tld, sem espaços. */
@@ -85,15 +87,25 @@ export class JogadorService {
   #repository;
   /** @type {object|null} */
   #amizadeRepository;
+  /** @type {object|null} */
+  #partidaRepository;
+  /** @type {object|null} */
+  #duplaRepository;
 
   /**
    * @param {object} repository Qualquer repository com a interface de jogador
    *   (JogadorRepositoryFirestore ou JogadorRepositoryMemoria).
-   * @param {{ amizadeRepository?: object }} [dependencias]
+   * @param {{
+   *   amizadeRepository?: object,
+   *   partidaRepository?: object,
+   *   duplaRepository?: object
+   * }} [dependencias]
    */
   constructor(repository, dependencias = {}) {
     this.#repository = repository;
     this.#amizadeRepository = dependencias.amizadeRepository ?? null;
+    this.#partidaRepository = dependencias.partidaRepository ?? null;
+    this.#duplaRepository = dependencias.duplaRepository ?? null;
   }
 
   /**
@@ -238,9 +250,31 @@ export class JogadorService {
     if (!(await verificarSenha(senha, jogador.senhaHash))) {
       throw new ErroSenhaIncorreta();
     }
+    await this.#garantirSemPartidasEmAberto(jogador.id);
     await this.#repository.atualizar(jogador.id, { dataExclusao: new Date() });
     if (this.#amizadeRepository) {
       await this.#amizadeRepository.excluirPorJogador(jogador.id);
+    }
+  }
+
+  /**
+   * Impede excluir conta com partida agendada, em espera ou em andamento (RF005.2).
+   * @param {string} idJogador
+   */
+  async #garantirSemPartidasEmAberto(idJogador) {
+    if (!this.#partidaRepository) {
+      return;
+    }
+    const duplas = this.#duplaRepository
+      ? await this.#duplaRepository.listarPorJogador(idJogador)
+      : [];
+    const partidas = await this.#partidaRepository.listarPorJogadorOuDuplas(
+      idJogador,
+      duplas.map((dupla) => dupla.id)
+    );
+    const temAberta = partidas.some((partida) => STATUS_PARTIDA_ABERTA.includes(partida.status));
+    if (temAberta) {
+      throw new ErroConflito(MENSAGENS.PARTIDA_EM_ABERTO_EXCLUSAO);
     }
   }
 

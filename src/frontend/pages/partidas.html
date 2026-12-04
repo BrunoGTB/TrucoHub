@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Partidas | TrucoHub</title>
+  <script type="module" src="js/utils/layout.js"></script>
+  <script type="module" src="js/partidas.js"></script>
+</head>
+<body data-pagina="partidas">
+  <!-- T11 – Partidas (RF013, RF014, RF015). -->
+  <main class="principal">
+    <header class="cabecalho-pagina">
+      <div>
+        <h1>Partidas</h1>
+        <p class="subtitulo">Gerencie suas partidas em andamento, agendadas e histórico.</p>
+      </div>
+      <div class="acoes-cabecalho">
+        <a class="botao" href="nova-partida.html">+ Nova partida</a>
+      </div>
+    </header>
+
+    <p id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></p>
+
+    <div class="abas" role="tablist" aria-label="Status das partidas">
+      <button type="button" class="aba-filtro ativa" data-aba="agendadas">Agendadas</button>
+      <button type="button" class="aba-filtro" data-aba="andamento">Em andamento</button>
+      <button type="button" class="aba-filtro" data-aba="historico">Histórico</button>
+    </div>
+
+    <ul id="lista-partidas" class="lista-cards"></ul>
+    <div id="sem-partidas" class="painel pilha" hidden>
+      <p class="texto-suave">Nenhuma partida aqui.</p>
+      <div class="acoes">
+        <a class="botao" href="nova-partida.html">Nova partida</a>
+      </div>
+    </div>
+
+    <dialog id="dialogo-excluir" class="dialogo" aria-labelledby="titulo-excluir">
+      <form method="dialog" class="pilha">
+        <h2 id="titulo-excluir">Excluir partida?</h2>
+        <p id="texto-excluir" class="texto-suave"></p>
+        <div class="acoes">
+          <button value="cancelar" class="botao fantasma" autofocus>Cancelar</button>
+          <button value="confirmar" class="botao perigo cheio">Confirmar</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>
