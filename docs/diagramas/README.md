@@ -200,8 +200,8 @@ flowchart TB
         direction TB
         subgraph FRONT["📦 src/frontend  (front-end)"]
             direction LR
-            PAGES["📁 pages<br/><i>telas HTML</i><br/>index.html, cadastro.html, jogadores.html,<br/>perfil.html, editar-perfil.html,<br/>partidas.html <i>(a criar, RF012 a RF015)</i>"]
-            JS["📁 js<br/><i>scripts das telas</i><br/>home.js, cadastro.js, jogadores.js, perfil.js,<br/>editar-perfil.js, partidas.js <i>(a criar, RF012 a RF015)</i>"]
+            PAGES["📁 pages<br/><i>20 telas HTML</i><br/>login.html, cadastro.html, index.html, jogadores.html,<br/>perfil.html, editar-perfil.html, amigos.html, convites.html,<br/>duplas.html, formar-dupla.html, dupla-detalhe.html,<br/>partidas.html, nova-partida.html, espera.html,<br/>partida-andamento.html, resultado.html, desempenho.html,<br/>ranking.html, admin-jogadores.html, admin-partidas.html"]
+            JS["📁 js<br/><i>scripts das 20 telas</i><br/>login.js, cadastro.js, home.js, jogadores.js,<br/>perfil.js, editar-perfil.js, amigos.js, convites.js,<br/>duplas.js, formar-dupla.js, dupla-detalhe.js,<br/>partidas.js, nova-partida.js, espera.js,<br/>partida-andamento.js, resultado.js, desempenho.js,<br/>ranking.js, admin-jogadores.js, admin-partidas.js"]
             JSUTILS["📁 js/utils<br/><i>scripts compartilhados</i><br/>api.js, tela.js, jogador-atual.js, layout.js"]
             CSS["📁 css<br/><i>estilos</i><br/>style.css"]
         end
@@ -210,17 +210,17 @@ flowchart TB
         subgraph BACK["📦 src/backend  (back-end)"]
             direction TB
             APP["📄 app.js, server.js<br/><i>monta o Express e injeta as dependências</i>"]
-            ROUTES["📁 routes<br/>jogador-routes.js,<br/>partida-routes.js <i>(a criar)</i>"]
-            CTRL["📁 controllers<br/>jogador-controller.js,<br/>partida-controller.js <i>(a criar)</i>"]
-            SERV["📁 services<br/>jogador-service.js,<br/>partida-service.js <i>(a criar)</i>"]
-            REPO["📁 repositories<br/>jogador-repository-firestore.js, jogador-repository-memoria.js<br/><i>a criar (RF012 a RF015):</i> dupla-repository-firestore.js,<br/>partida-repository-firestore.js, convite-partida-repository-firestore.js"]
-            MODELS["📁 models<br/>jogador.js<br/><i>a criar (RF012 a RF015):</i><br/>dupla.js, partida.js, convite-partida.js"]
-            UTILS["📁 utils<br/>senha.js"]
-            MIDDLE["📁 middlewares<br/>tratar-erros.js"]
+            ROUTES["📁 routes<br/>autenticacao-routes.js, jogador-routes.js, amizade-routes.js,<br/>dupla-routes.js, partida-routes.js, competitivo-routes.js,<br/>notificacao-routes.js, admin-routes.js"]
+            CTRL["📁 controllers<br/>autenticacao-controller.js, jogador-controller.js, amizade-controller.js,<br/>dupla-controller.js, partida-controller.js, competitivo-controller.js,<br/>notificacao-controller.js, admin-controller.js"]
+            SERV["📁 services<br/>autenticacao-service.js, jogador-service.js, amizade-service.js,<br/>dupla-service.js, partida-service.js, jogo-service.js,<br/>competitivo-service.js, admin-service.js"]
+            REPO["📁 repositories<br/><i>implementações -memoria e -firestore para:</i><br/>jogador, amizade, dupla, partida,<br/>convite-partida, lancamento, notificacao"]
+            MODELS["📁 models<br/>jogador.js, amizade.js, dupla.js, partida.js,<br/>convite-partida.js, lancamento.js, notificacao.js"]
+            UTILS["📁 utils<br/>senha.js, sessao.js"]
+            MIDDLE["📁 middlewares<br/>autenticar.js, tratar-erros.js"]
             ERRORS["📁 errors<br/>app-error.js"]
         end
         CONFIG["📁 src/config<br/>ambiente.js, banco-dados.js, firebase.js"]
-        TESTS["📁 tests<br/>unit, e2e"]
+        TESTS["📁 tests &amp; teste<br/>unit, e2e, validacao (Playwright) e capturas/relatórios"]
     end
     FIREBASE[["📦 firebase-admin<br/><i>biblioteca externa</i>"]]
     EXPRESS[["📦 express, serverless-http<br/><i>bibliotecas externas</i>"]]
@@ -771,17 +771,17 @@ title: "TrucoHub - Diagrama de Implantação"
 ---
 flowchart LR
     subgraph CLIENTE["«device» Dispositivo do usuário"]
-        FRONTART["<b>«execution environment» Navegador web</b><br/><i>Chrome/Firefox/Edge 120+ (Windows 10+), Safari 17+ (iOS 17+)</i><br/>───────────<br/>«artifact» front-end<br/>index.html, cadastro.html, jogadores.html, perfil.html,<br/>editar-perfil.html, style.css<br/>js: home.js, cadastro.js, jogadores.js, perfil.js, editar-perfil.js<br/>js/utils: api.js, tela.js, jogador-atual.js, layout.js<br/>assets: icons/*.svg, images/logo-simbolo.svg"]
+        FRONTART["<b>«execution environment» Navegador web</b><br/><i>Chrome/Firefox/Edge 120+ (Windows 10+), Safari 17+ (iOS 17+)</i><br/>───────────<br/>«artifact» front-end<br/>20 páginas HTML e 20 scripts JS (login, cadastro, home, jogadores,<br/>perfil, editar-perfil, amigos, convites, duplas, formar-dupla,<br/>dupla-detalhe, partidas, nova-partida, espera, partida-andamento,<br/>resultado, desempenho, ranking, admin-jogadores, admin-partidas)<br/>css/style.css, js/utils: api.js, tela.js, jogador-atual.js, layout.js<br/>assets: icons/*.svg, images/logo-simbolo.svg"]
     end
 
     subgraph NETLIFY["«device» Servidor Netlify (nuvem)"]
         direction TB
         DIST["<b>«execution environment» Netlify CDN</b><br/>───────────<br/>«artifact» dist/<br/>páginas, css, js, js/utils e assets"]
-        API["<b>«execution environment» Netlify Functions (Node.js 22)</b><br/>───────────<br/>«artifact» netlify/functions/api.mjs (serverless-http)<br/>«artifact» API TrucoHub (Express)<br/>src/backend: app, routes, controllers, middlewares,<br/>services, repositories, models, utils, errors<br/>src/config: ambiente.js, banco-dados.js, firebase.js<br/><i>credenciais do Firebase em variáveis de ambiente:<br/>FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY</i>"]
+        API["<b>«execution environment» Netlify Functions (Node.js 22)</b><br/>───────────<br/>«artifact» netlify/functions/api.mjs (serverless-http)<br/>«artifact» API TrucoHub (Express)<br/>src/backend: app, routes, controllers, middlewares (autenticar, tratar-erros),<br/>services, repositories, models, utils (senha, sessao), errors<br/>src/config: ambiente.js, banco-dados.js, firebase.js<br/><i>variáveis de ambiente: FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL,<br/>FIREBASE_PRIVATE_KEY, SESSAO_SEGREDO, ADMIN_EMAIL, ADMIN_SENHA</i>"]
     end
 
     subgraph GOOGLE["«device» Servidor Google Cloud (Firebase)"]
-        DB[("<b>«execution environment» Cloud Firestore</b><br/>«database» coleções:<br/>jogadores, amizades, duplas, partidas,<br/>convites_partida, lancamentos")]
+        DB[("<b>«execution environment» Cloud Firestore</b><br/>«database» coleções (protegidas por firestore.rules):<br/>jogadores, amizades, duplas, partidas,<br/>convites_partida, lancamentos, notificacoes")]
     end
 
     GIT["<b>«device» Computador do desenvolvedor</b><br/>───────────<br/>«artifact» repositório local (Git)<br/>Node.js 26, Firebase CLI 15"]
