@@ -53,6 +53,7 @@ async function enviar(caminho, metodo, corpo) {
   try {
     return await fetch(`${URL_API}${caminho}`, {
       method: metodo,
+      cache: 'no-store',
       headers: Object.keys(cabecalhos).length > 0 ? cabecalhos : undefined,
       body: corpo ? JSON.stringify(corpo) : undefined
     });
@@ -110,7 +111,9 @@ export async function chamarApi(
     redirecionarParaLogin();
   }
   if (!resposta.ok) {
-    throw new Error(dados.mensagem ?? MENSAGEM_FALHA_CONEXAO);
+    const erro = new Error(dados.mensagem ?? MENSAGEM_FALHA_CONEXAO);
+    erro.status = resposta.status;
+    throw erro;
   }
   return dados;
 }

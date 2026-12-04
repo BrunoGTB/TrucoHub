@@ -139,7 +139,12 @@ function criarServicos(dependencias) {
  */
 export function criarApp(dependencias) {
   const app = express();
+  app.set('etag', false);
   app.use(express.json());
+  app.use('/api', (_req, res, next) => {
+    res.setHeader('Cache-Control', 'no-store');
+    next();
+  });
 
   const servicos = criarServicos(dependencias);
   const exigirAutenticacao = criarMiddlewareAutenticacao(servicos.servicoAutenticacao);

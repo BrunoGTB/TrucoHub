@@ -33,6 +33,9 @@ const ITEM_ADMIN = {
   mobile: false
 };
 
+/** Status HTTP que invalidam a sessão do jogador (não autenticado ou conta banida). */
+const STATUS_SESSAO_INVALIDA = [401, 403];
+
 /**
  * Redireciona para a tela Entrar se não houver sessão local (RF001.1).
  * @returns {boolean}
@@ -48,6 +51,8 @@ function verificarSessaoObrigatoria() {
 
 /**
  * Confirma no backend se a sessão continua válida e atualiza os dados locais.
+ * Ignora cancelamentos de requisição durante trocas rápidas de página ou falhas
+ * transitórias de rede, encerrando a sessão apenas quando o backend recusa o token.
  */
 async function validarSessaoEmSegundoPlano() {
   try {
@@ -55,6 +60,9 @@ async function validarSessaoEmSegundoPlano() {
     salvarJogadorAtual(jogador);
     atualizarUsuario(jogador);
   } catch (erro) {
+    if (!STATUS_SESSAO_INVALIDA.includes(erro?.status)) {
+      return;
+    }
     console.error('Erro ao validar sessão:', erro);
     limparSessao();
     window.location.replace('login.html?motivo=sessao');

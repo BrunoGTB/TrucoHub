@@ -81,6 +81,8 @@ describe('API /api/auth', () => {
     assert.equal(sessao.status, 200);
     assert.equal(sessao.corpo.jogador.id, conta.id);
     assert.ok(sessao.headers.get('x-sessao-token'));
+    assert.equal(sessao.headers.get('cache-control'), 'no-store');
+    assert.equal(sessao.headers.get('etag'), null);
 
     const logout = await requisitar('/auth/logout', 'POST', undefined, login.corpo.token);
     assert.equal(logout.status, 204);
