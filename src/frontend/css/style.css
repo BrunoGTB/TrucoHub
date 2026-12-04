@@ -852,6 +852,66 @@ form {
   color: var(--cor-erro);
 }
 
+/* ---------- Placar, pontos e ranking ---------- */
+
+.placar-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.placar-lado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 24px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-painel);
+  text-align: center;
+}
+
+.placar-lado.vencedor {
+  border-color: var(--cor-dourado);
+}
+
+.placar-numero {
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--cor-dourado);
+}
+
+.botoes-pontos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.botoes-pontos .botao {
+  min-width: var(--altura-minima-toque);
+  min-height: var(--altura-minima-toque);
+  padding: 10px 14px;
+}
+
+.podio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.podio-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-dourado);
+  border-radius: var(--raio-card);
+}
+
 @media (min-width: 900px) {
   .largura-busca {
     max-width: 720px;

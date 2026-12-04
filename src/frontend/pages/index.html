@@ -13,12 +13,12 @@
   <script type="module" src="js/home.js"></script>
 </head>
 <body data-pagina="home">
-  <!-- T03 – Home (exige sessão ativa). -->
+  <!-- T03 – Home. -->
   <main class="principal">
     <header class="cabecalho-pagina">
       <div>
         <h1 id="saudacao">Olá!</h1>
-        <p id="resumo" class="subtitulo">Partidas e convites chegam em breve.</p>
+        <p id="resumo" class="subtitulo">Organize suas partidas e acompanhe o ranking.</p>
       </div>
       <div class="acoes-cabecalho">
         <a class="botao icone-so" href="convites.html" title="Convites e notificações">
@@ -33,37 +33,36 @@
 
     <div class="grade-estatisticas">
       <div class="card-estatistica">
-        <span class="rotulo">Partidas</span><span class="valor">—</span>
-        <span class="nota">Em breve</span>
+        <span class="rotulo">Partidas</span><span id="home-partidas" class="valor">0</span>
       </div>
       <div class="card-estatistica">
-        <span class="rotulo">Vitórias</span><span class="valor">—</span>
-        <span class="nota">Em breve</span>
+        <span class="rotulo">Vitórias</span><span id="home-vitorias" class="valor">0</span>
       </div>
       <div class="card-estatistica">
-        <span class="rotulo">Aproveitamento</span><span class="valor">—</span>
-        <span class="nota">Em breve</span>
+        <span class="rotulo">Aproveitamento</span>
+        <span id="home-aproveitamento" class="valor">0%</span>
       </div>
       <div class="card-estatistica">
-        <span class="rotulo">Posição no ranking</span><span class="valor">—</span>
-        <span class="nota">Em breve</span>
+        <span class="rotulo">Posição no ranking</span>
+        <span id="home-ranking" class="valor">—</span>
       </div>
     </div>
 
     <div class="colunas lateral">
       <div class="secao">
-        <section class="painel destaque" aria-labelledby="titulo-andamento">
+        <section class="painel destaque pilha" aria-labelledby="titulo-andamento">
           <h2 id="titulo-andamento">Partida em andamento</h2>
-          <p class="texto-suave">Nenhuma partida em andamento.</p>
+          <p id="home-andamento" class="texto-suave">Nenhuma partida em andamento.</p>
         </section>
         <h2 class="titulo-secao">Últimas partidas</h2>
-        <p class="vazio">As partidas aparecem aqui quando o módulo de Partidas estiver pronto.</p>
+        <ul id="home-ultimas" class="lista-cards"></ul>
+        <p id="home-sem-ultimas" class="vazio">Nenhuma partida finalizada ainda.</p>
       </div>
 
       <div class="secao">
-        <section class="painel" aria-labelledby="titulo-convites">
+        <section class="painel pilha" aria-labelledby="titulo-convites">
           <h2 id="titulo-convites">Convites pendentes</h2>
-          <p class="texto-suave">Nenhum convite por enquanto.</p>
+          <p id="home-convites" class="texto-suave">Nenhum convite por enquanto.</p>
         </section>
         <h2 class="titulo-secao">Atalhos</h2>
         <ul class="lista-atalhos">
@@ -78,9 +77,9 @@
             </a>
           </li>
           <li>
-            <span class="atalho" aria-disabled="true" title="Em breve">
+            <a class="atalho" href="desempenho.html">
               <span class="icone icone-ranking" aria-hidden="true"></span>Meu desempenho
-            </span>
+            </a>
           </li>
         </ul>
       </div>

@@ -21,7 +21,7 @@ const ITENS = [
   { chave: 'duplas', rotulo: 'Duplas', href: 'duplas.html', mobile: true },
   { chave: 'partidas', rotulo: 'Partidas', href: 'partidas.html', mobile: true },
   { chave: 'espera', rotulo: 'Em espera', href: 'espera.html', mobile: false },
-  { chave: 'ranking', rotulo: 'Ranking', mobile: false },
+  { chave: 'ranking', rotulo: 'Ranking', href: 'ranking.html', mobile: false },
   { chave: 'perfil', rotulo: 'Perfil', href: 'perfil.html', mobile: true }
 ];
 
