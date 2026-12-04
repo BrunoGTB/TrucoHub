@@ -133,4 +133,39 @@ test.describe('Autenticação e Conta do Jogador (RF001 a RF005)', () => {
     await expect(page).toHaveURL(/\/login\.html\?motivo=excluida$/, { timeout: 5000 });
     await expect(page.locator('#mensagem')).toHaveText('Conta excluída.');
   });
+
+  test('mantém sessão ativa ao abortar validação na navegação rápida', async ({ page }) => {
+    const emailNav = 'navegacao.val@exemplo.com';
+    await page.request.post('/api/jogadores', {
+      data: {
+        nome: 'Pedro Navega',
+        apelido: 'pedro_nav',
+        email: emailNav,
+        senha: SENHA_PADRAO,
+        confirmacaoSenha: SENHA_PADRAO
+      }
+    });
+
+    await page.goto('/login.html');
+    await page.fill('input[name="email"]', emailNav);
+    await page.fill('input[name="senha"]', SENHA_PADRAO);
+    await page.click('button[type="submit"]');
+    await expect(page).toHaveURL(/\/index\.html$/);
+
+    let abortarProxima = true;
+    await page.route('**/api/auth/sessao', async (route) => {
+      if (abortarProxima) {
+        abortarProxima = false;
+        await route.abort();
+        return;
+      }
+      await route.continue();
+    });
+
+    await page.click('.sidebar a[href="amigos.html"]');
+    await expect(page).toHaveURL(/\/amigos\.html$/);
+    await page.click('.sidebar a[href="duplas.html"]');
+    await expect(page).toHaveURL(/\/duplas\.html$/);
+    await expect(page.locator('.usuario-nome')).toHaveText('Pedro Navega');
+  });
 });
