@@ -39,22 +39,16 @@ As telas seguem o protótipo do [Figma](https://www.figma.com/design/uCVdOtPQJ7I
 
 | Tela do protótipo | Página | Script | Requisito |
 |---|---|---|---|
+| T01 Entrar | `login.html` | `js/login.js` | RF001 |
 | T02 Criar conta | `cadastro.html` | `js/cadastro.js` | RF002 |
-| T03 Home | `index.html` | `js/home.js` | — |
-| T05 Buscar jogadores | `jogadores.html` | `js/jogadores.js` | RF003 |
-| T07 Perfil do jogador | `perfil.html` | `js/perfil.js` | RF003 |
+| T03 Home | `index.html` | `js/home.js` | RF001, RF020 |
+| T05 Buscar jogadores | `jogadores.html` | `js/jogadores.js` | RF003, RF006 |
+| T07 Perfil do jogador | `perfil.html` | `js/perfil.js` | RF003, RF006 |
 | T17 Editar perfil | `editar-perfil.html` | `js/editar-perfil.js` | RF004, RF005 |
 
-O que várias telas usam fica em `js/utils/` (BP07):
+Todas as telas protegidas exigem sessão ativa (`Bearer <token>` assinado com HMAC-SHA256 e validade deslizante de 30 minutos — RF001, NF010). Sem sessão válida, o jogador é redirecionado para `login.html`. Contas banidas ou excluídas não autenticam, e 5 senhas erradas seguidas bloqueiam novas tentativas de login do e-mail por 15 minutos (NF011).
 
-| Arquivo | Conteúdo |
-|---|---|
-| `api.js` | `chamarApi`: requisição à API e tratamento de erro |
-| `tela.js` | mensagens, leitura de formulário, avatar, datas e saudação |
-| `jogador-atual.js` | jogador em uso no navegador (`localStorage`) |
-| `layout.js` | sidebar, barra inferior e "Sair" |
-
-Ainda não há login (T01). Até lá, o jogador que cria a conta fica guardado no navegador como o jogador em uso: ele aparece na sidebar, é o perfil aberto em `perfil.html` sem `?id=` e é o único que `editar-perfil.html` altera ou exclui. No perfil de outro jogador aparece "Adicionar amigo" (desabilitado até existir o módulo de amizades). "Sair" só limpa o jogador em uso. Os módulos Duplas, Partidas, Em espera e Ranking aparecem desabilitados, e os números da Home e do Perfil mostram "—" até existirem partidas.
+A exclusão de conta (RF005) também verifica se o jogador participa de partida `EM_ESPERA`, `AGENDADA` ou `EM_ANDAMENTO` (RF005.2) e limpa suas amizades e pedidos pendentes.
 
 ## Entidade Jogador
 
@@ -99,8 +93,6 @@ Erros respondem `{ "mensagem": "..." }` com as mensagens do Documento de Requisi
 | Alterar Jogador | `alterar` | `alterarJogador(id, dados)` | `buscarPorId`, `buscarPorApelido`, `atualizar` |
 | Excluir Jogador | `excluir` | `excluirJogador(id, senha)` | `buscarPorId`, `atualizar({ dataExclusao })` |
 
-## Fora do escopo deste CRUD
+## Observações
 
-- **Login (RF001)**: ainda não há sessão, então a API não verifica quem está alterando ou excluindo (RF004.1). Entra com o Firebase Authentication.
-- **RF005.2**: impedir a exclusão de quem tem partida agendada ou em andamento depende da entidade Partida.
 - **Upload de foto JPG/PNG**: por enquanto a foto é um endereço (URL).
