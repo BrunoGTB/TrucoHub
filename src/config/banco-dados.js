@@ -5,6 +5,8 @@
  * para que os dois escolham o banco da mesma forma.
  */
 import { ambiente, TIPO_BANCO } from './ambiente.js';
+import { PERFIL, criarJogador } from '../backend/models/jogador.js';
+import { gerarHashSenha } from '../backend/utils/senha.js';
 import { JogadorRepositoryMemoria } from '../backend/repositories/jogador-repository-memoria.js';
 import { AmizadeRepositoryMemoria } from '../backend/repositories/amizade-repository-memoria.js';
 import { DuplaRepositoryMemoria } from '../backend/repositories/dupla-repository-memoria.js';
@@ -42,8 +44,10 @@ export async function criarRepositorios() {
   if (ambiente.bancoDados === TIPO_BANCO.FIRESTORE) {
     return criarRepositoriosFirestore();
   }
+  const jogadorRepository = new JogadorRepositoryMemoria();
+  await semearAdminMemoria(jogadorRepository);
   return {
-    jogadorRepository: new JogadorRepositoryMemoria(),
+    jogadorRepository,
     amizadeRepository: new AmizadeRepositoryMemoria(),
     duplaRepository: new DuplaRepositoryMemoria(),
     partidaRepository: new PartidaRepositoryMemoria(),
@@ -51,6 +55,27 @@ export async function criarRepositorios() {
     lancamentoRepository: new LancamentoRepositoryMemoria(),
     notificacaoRepository: new NotificacaoRepositoryMemoria()
   };
+}
+
+/**
+ * Cria a conta inicial de Admin no modo memória quando ADMIN_EMAIL e ADMIN_SENHA
+ * estão definidos no ambiente (RF024, RF025).
+ * @param {JogadorRepositoryMemoria} jogadorRepository
+ */
+async function semearAdminMemoria(jogadorRepository) {
+  if (!ambiente.adminEmail || !ambiente.adminSenha) {
+    return;
+  }
+  if (await jogadorRepository.buscarPorEmail(ambiente.adminEmail)) {
+    return;
+  }
+  const admin = criarJogador({
+    nome: 'Administrador',
+    apelido: '@admin',
+    email: ambiente.adminEmail,
+    senhaHash: await gerarHashSenha(ambiente.adminSenha)
+  });
+  await jogadorRepository.inserir({ ...admin, perfil: PERFIL.ADMIN });
 }
 
 /** Instancia todos os repositories do Cloud Firestore. */

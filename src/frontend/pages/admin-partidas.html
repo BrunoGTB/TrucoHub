@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Administração · Partidas | TrucoHub</title>
+  <script type="module" src="js/utils/layout.js"></script>
+  <script type="module" src="js/admin-partidas.js"></script>
+</head>
+<body data-pagina="admin" data-subpagina>
+  <!-- T20 – Admin · Partidas (RF015.2). -->
+  <main class="principal">
+    <header class="cabecalho-pagina com-voltar">
+      <a class="voltar" href="admin-jogadores.html">
+        <span class="icone icone-voltar" aria-hidden="true"></span><span>Jogadores</span>
+      </a>
+      <div>
+        <h1>Administração · Partidas</h1>
+        <p class="subtitulo so-desktop">Exclua qualquer partida, inclusive finalizadas.</p>
+      </div>
+    </header>
+
+    <p id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></p>
+
+    <section id="sem-permissao" class="painel" hidden>
+      <p class="texto-suave">Área restrita a contas de Admin.</p>
+    </section>
+
+    <div id="conteudo-admin" class="pilha" hidden>
+      <form id="form-busca-partidas" role="search">
+        <label class="campo-busca">
+          <span class="icone icone-busca" aria-hidden="true"></span>
+          <span class="visualmente-oculto">Buscar partida</span>
+          <input name="busca" type="search" placeholder="Confronto" autocomplete="off">
+        </label>
+      </form>
+
+      <ul id="lista-admin-partidas" class="lista-cards"></ul>
+      <p id="sem-partidas" class="vazio" hidden>Nenhuma partida cadastrada.</p>
+    </div>
+
+    <dialog id="dialogo-partida-admin" class="dialogo" aria-labelledby="titulo-dialogo-partida">
+      <form method="dialog" class="pilha">
+        <h2 id="titulo-dialogo-partida">Excluir partida?</h2>
+        <p id="texto-dialogo-partida" class="texto-suave"></p>
+        <div class="acoes">
+          <button value="cancelar" class="botao fantasma" autofocus>Cancelar</button>
+          <button value="confirmar" class="botao perigo cheio">Confirmar</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

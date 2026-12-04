@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Administração · Jogadores | TrucoHub</title>
+  <script type="module" src="js/utils/layout.js"></script>
+  <script type="module" src="js/admin-jogadores.js"></script>
+</head>
+<body data-pagina="admin">
+  <!-- T19 – Admin · Jogadores (RF005.4, RF024, RF025). -->
+  <main class="principal">
+    <header class="cabecalho-pagina">
+      <div>
+        <h1>Administração · Jogadores</h1>
+        <p class="subtitulo">Modere contas: banir, reativar e excluir jogadores.</p>
+      </div>
+      <div class="acoes-cabecalho">
+        <a class="botao secundario" href="admin-partidas.html">Admin · Partidas</a>
+      </div>
+    </header>
+
+    <p id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></p>
+
+    <section id="sem-permissao" class="painel" hidden>
+      <p class="texto-suave">Área restrita a contas de Admin.</p>
+    </section>
+
+    <div id="conteudo-admin" class="pilha" hidden>
+      <form id="form-busca-admin" role="search">
+        <label class="campo-busca">
+          <span class="icone icone-busca" aria-hidden="true"></span>
+          <span class="visualmente-oculto">Buscar jogador</span>
+          <input name="busca" type="search" placeholder="Nome ou @apelido" autocomplete="off">
+        </label>
+      </form>
+
+      <ul id="lista-admin-jogadores" class="lista-cards"></ul>
+    </div>
+
+    <dialog id="dialogo-admin" class="dialogo" aria-labelledby="titulo-dialogo-admin">
+      <form method="dialog" class="pilha">
+        <h2 id="titulo-dialogo-admin">Confirmar ação</h2>
+        <p id="texto-dialogo-admin" class="texto-suave"></p>
+        <div class="acoes">
+          <button value="cancelar" class="botao fantasma" autofocus>Cancelar</button>
+          <button value="confirmar" class="botao perigo cheio">Confirmar</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

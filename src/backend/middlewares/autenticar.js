@@ -2,6 +2,7 @@
  * Middlewares de autenticação e autorização de acesso às rotas da API.
  */
 import { ErroProibido } from '../errors/app-error.js';
+import { PERFIL } from '../models/jogador.js';
 import { MENSAGENS_AUTENTICACAO } from '../services/autenticacao-service.js';
 import { CABECALHO_SESSAO_TOKEN, extrairTokenCabecalho } from '../utils/sessao.js';
 
@@ -34,6 +35,21 @@ export function criarMiddlewareAutenticacao(autenticacaoService) {
 export function exigirProprioJogador(req, _res, next) {
   if (req.jogadorAutenticado?.id !== req.params.id) {
     return next(new ErroProibido(MENSAGENS_AUTENTICACAO.PERMISSAO_NEGADA));
+  }
+  return next();
+}
+
+/**
+ * Restringe a rota a contas com perfil ADMIN (RF024.1, RF025.1).
+ * @param {import('express').Request} req
+ * @param {import('express').Response} _res
+ * @param {import('express').NextFunction} next
+ * @see RF024
+ * @see RF025
+ */
+export function exigirAdmin(req, _res, next) {
+  if (req.jogadorAutenticado?.perfil !== PERFIL.ADMIN) {
+    return next(new ErroProibido('Área restrita a contas de Admin.'));
   }
   return next();
 }

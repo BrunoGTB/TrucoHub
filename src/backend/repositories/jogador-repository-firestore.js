@@ -127,6 +127,15 @@ export class JogadorRepositoryFirestore {
   }
 
   /**
+   * Lista todas as contas não excluídas (ativas e banidas) para moderação.
+   * @returns {Promise<import('../models/jogador.js').Jogador[]>}
+   */
+  async listarNaoExcluidos() {
+    const resultado = await this.#colecao.where('data_exclusao', '==', null).get();
+    return resultado.docs.map(paraJogador);
+  }
+
+  /**
    * Atualiza apenas os campos informados.
    * @param {string} id
    * @param {Partial<import('../models/jogador.js').Jogador>} campos
